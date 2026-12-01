@@ -26,6 +26,16 @@ import android.os.Looper
 @Config(sdk = [34])
 class BrowserEnhancementsUnitTest {
 
+    private fun awaitCondition(timeoutMs: Long = 5_000L, condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (condition()) return
+            Thread.sleep(20)
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
     @Test
     fun urlSanitizer_stripsTrackingParamsAndPreservesEssentialQueryAndFragment() {
         val dirty = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123track&t=42s&utm_source=share&fbclid=IwAR99#comments"
@@ -160,21 +170,31 @@ class BrowserEnhancementsUnitTest {
     fun viewModel_sanitizesNavigatedUrlsAndSupportsReopenClosedTab() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val vm = BrowserViewModel(app)
-        shadowOf(Looper.getMainLooper()).idle()
+        kotlinx.coroutines.runBlocking { vm.repository.clearTabsForProfile("default_personal", false) }
+        awaitCondition { vm.currentTabs.value.isEmpty() }
 
         vm.navigateTo("https://example.com/article?id=7&utm_source=twitter&fbclid=xyz")
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition {
+            val id = vm.activeTabId.value
+            id.isNotBlank() &&
+                vm.activeTabState.value?.url == "https://example.com/article?id=7" &&
+                vm.currentTabs.value.any { it.id == id }
+        }
         assertEquals("https://example.com/article?id=7", vm.activeTabState.value?.url)
 
         val openedTabId = vm.activeTabId.value
         assertTrue(openedTabId.isNotBlank())
 
         vm.closeTab(openedTabId)
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition {
+            vm.recentlyClosedTabs.value.any { it.url == "https://example.com/article?id=7" }
+        }
         assertTrue(vm.recentlyClosedTabs.value.any { it.url == "https://example.com/article?id=7" })
 
         vm.reopenLastClosedTab()
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition {
+            vm.activeTabState.value?.url == "https://example.com/article?id=7"
+        }
         assertEquals("https://example.com/article?id=7", vm.activeTabState.value?.url)
     }
 
@@ -210,7 +230,8 @@ class BrowserEnhancementsUnitTest {
         assertEquals(100, prefs.getDefaultTextZoom())
 
         val vm = BrowserViewModel(app)
-        shadowOf(Looper.getMainLooper()).idle()
+        kotlinx.coroutines.runBlocking { vm.repository.clearTabsForProfile("default_personal", false) }
+        awaitCondition { vm.currentTabs.value.isEmpty() }
 
         vm.setPageTextZoom(130)
         vm.setHideCookieBanners(false)
@@ -225,20 +246,26 @@ class BrowserEnhancementsUnitTest {
 
         // Verify adjacent tab switching wraps cleanly across open tabs
         vm.navigateTo("https://first.example.com")
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition {
+            val id = vm.activeTabId.value
+            id.isNotBlank() && vm.currentTabs.value.any { it.id == id && it.url == "https://first.example.com" }
+        }
         val firstTabId = vm.activeTabId.value
 
         vm.createNewTab("https://second.example.com")
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition {
+            val id = vm.activeTabId.value
+            id != firstTabId && vm.currentTabs.value.any { it.id == id && it.url == "https://second.example.com" }
+        }
         val secondTabId = vm.activeTabId.value
         assertNotEquals(firstTabId, secondTabId)
 
         vm.switchAdjacentTab(next = true)
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition { vm.activeTabId.value == firstTabId }
         assertEquals(firstTabId, vm.activeTabId.value)
 
         vm.switchAdjacentTab(next = false)
-        shadowOf(Looper.getMainLooper()).idle()
+        awaitCondition { vm.activeTabId.value == secondTabId }
         assertEquals(secondTabId, vm.activeTabId.value)
     }
 }
