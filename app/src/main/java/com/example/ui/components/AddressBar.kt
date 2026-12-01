@@ -642,8 +642,8 @@ fun AddressBar(
                                 val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                     effectiveClip.startsWith("https://", ignoreCase = true) ||
                                     (!effectiveClip.contains(" ") && effectiveClip.contains("."))
-                                val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                                 item(key = "clipboard_paste_go_item") {
+                                    val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                                     SuggestionRow(
                                         icon = Icons.Outlined.ContentPasteGo,
                                         iconTint = MaterialTheme.colorScheme.primary,
@@ -663,12 +663,12 @@ fun AddressBar(
 
                             // Instant !bang shortcut indicator
                             if (bangMatch != null) {
-                                val bangText = if (bangMatch.queryText.isBlank()) {
-                                    stringResource(R.string.bang_open_provider, bangMatch.providerName)
-                                } else {
-                                    stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
-                                }
                                 item(key = "bang_shortcut_item") {
+                                    val bangText = if (bangMatch.queryText.isBlank()) {
+                                        stringResource(R.string.bang_open_provider, bangMatch.providerName)
+                                    } else {
+                                        stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
+                                    }
                                     SuggestionRow(
                                         icon = Icons.Default.FlashOn,
                                         iconTint = MaterialTheme.colorScheme.primary,
@@ -688,8 +688,8 @@ fun AddressBar(
 
                             // If user typed a direct URL, provide direct navigation option
                             if (trimmedQuery.isNotBlank() && looksLikeUrl) {
-                                val openPrefix = stringResource(R.string.open_prefix)
                                 item(key = "direct_url_item") {
+                                    val openPrefix = stringResource(R.string.open_prefix)
                                     SuggestionRow(
                                         icon = Icons.Default.Public,
                                         iconTint = MaterialTheme.colorScheme.primary,
@@ -709,8 +709,8 @@ fun AddressBar(
 
                             // Direct search query item
                             if (trimmedQuery.isNotBlank() && bangMatch == null) {
-                                val searchPrefix = stringResource(R.string.search_prefix)
                                 item(key = "direct_search_item") {
+                                    val searchPrefix = stringResource(R.string.search_prefix)
                                     SuggestionRow(
                                         icon = Icons.Default.Search,
                                         iconTint = MaterialTheme.colorScheme.onSurfaceVariant,

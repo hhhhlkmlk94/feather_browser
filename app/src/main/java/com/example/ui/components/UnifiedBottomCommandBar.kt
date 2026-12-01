@@ -330,8 +330,8 @@ fun UnifiedBottomCommandBar(
                             val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                 effectiveClip.startsWith("https://", ignoreCase = true) ||
                                 (!effectiveClip.contains(" ") && effectiveClip.contains("."))
-                            val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                             item(key = "dock_clipboard_paste_item") {
+                                val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -379,12 +379,12 @@ fun UnifiedBottomCommandBar(
 
                         // Instant !bang shortcut indicator
                         if (bangMatch != null) {
-                            val bangText = if (bangMatch.queryText.isBlank()) {
-                                stringResource(R.string.bang_open_provider, bangMatch.providerName)
-                            } else {
-                                stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
-                            }
                             item(key = "dock_bang_shortcut_item") {
+                                val bangText = if (bangMatch.queryText.isBlank()) {
+                                    stringResource(R.string.bang_open_provider, bangMatch.providerName)
+                                } else {
+                                    stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
+                                }
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -432,8 +432,8 @@ fun UnifiedBottomCommandBar(
 
                         // If user typed a direct URL, provide direct navigation option
                         if (trimmedQuery.isNotBlank() && looksLikeUrl) {
-                            val openPrefix = stringResource(R.string.open_prefix)
                             item(key = "dock_direct_url_item") {
+                                val openPrefix = stringResource(R.string.open_prefix)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -480,8 +480,8 @@ fun UnifiedBottomCommandBar(
 
                         // Direct search query item
                         if (trimmedQuery.isNotBlank() && bangMatch == null) {
-                            val searchPrefix = stringResource(R.string.search_prefix)
                             item(key = "dock_direct_search_item") {
+                                val searchPrefix = stringResource(R.string.search_prefix)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()

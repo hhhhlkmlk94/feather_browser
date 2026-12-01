@@ -358,13 +358,15 @@ fun BrowserScreen(
             val activeTabIsDesktop = activeTabState?.isDesktopMode
             val activeTabIsPrivate = activeTabState?.isPrivate
 
+            val newTabLabel = stringResource(R.string.new_tab)
             val openTabs = remember(
                 currentTabs,
                 activeTabId,
                 activeTabUrl,
                 activeTabTitle,
                 activeTabIsDesktop,
-                activeTabIsPrivate
+                activeTabIsPrivate,
+                newTabLabel
             ) {
                 val map = linkedMapOf<String, BrowserTab>()
                 currentTabs.forEach { tab ->
@@ -384,7 +386,7 @@ fun BrowserScreen(
                         id = activeTabId,
                         profileId = activeTabProfileId ?: "default",
                         url = activeTabUrl ?: "",
-                        title = activeTabTitle ?: stringResource(R.string.new_tab),
+                        title = activeTabTitle ?: newTabLabel,
                         isDesktopMode = activeTabIsDesktop ?: false,
                         isPrivate = activeTabIsPrivate ?: false
                     )
