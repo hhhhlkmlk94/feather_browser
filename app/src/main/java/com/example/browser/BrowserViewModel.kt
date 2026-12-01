@@ -12,6 +12,7 @@ import android.webkit.URLUtil
 import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.R
 import com.example.data.AppDatabase
 import com.example.data.BrowserPreferences
 import com.example.data.BookmarkExportHelper
@@ -192,7 +193,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         val cleanedUrl = UrlSanitizer.sanitize(url, stripTrackingParams.value)
         val secureUrl = UrlUtils.applyHttpsMode(cleanedUrl, httpsMode.value)
         if (secureUrl == null) {
-            Toast.makeText(context, "HTTPS-only mode blocked this insecure link", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.https_only_blocked_link), Toast.LENGTH_SHORT).show()
             return
         }
         if (secureUrl.isBlank()) return
@@ -313,7 +314,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                         val fallback = ReaderArticle(
                             title = currentTab.title,
                             domain = UrlUtils.extractDomain(currentTab.url),
-                            contentText = "Unable to extract formatted article content for this page. The page may not contain long-form text or may be an interactive web application.",
+                            contentText = context.getString(R.string.reader_fallback_content),
                             wordCount = 25,
                             readingTimeMinutes = 1
                         )
@@ -565,7 +566,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     fun clearProfileData(profileId: String) {
         WebViewProfileManager.clearProfileData(context, profileId)
         FaviconLoader.clearForProfile(profileId)
-        Toast.makeText(context, "Cookies and site data cleared", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.toast_cookies_cleared), Toast.LENGTH_SHORT).show()
     }
 
     fun rotateProfileFingerprintSeed(profileId: String) {
@@ -575,7 +576,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             if (_currentProfileId.value == profileId) {
                 profileIdentityVersion.value += 1
             }
-            Toast.makeText(context, "Generated new hardware fingerprint identity", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_fingerprint_rotated), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -626,7 +627,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             unlockedProfileIds.add(profileId)
             performSwitchProfile(profileId)
         } else {
-            Toast.makeText(context, "Authentication required to open locked profile", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_auth_required), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -774,7 +775,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             id = tab.id,
             profileId = tab.profileId,
             url = tab.url,
-            title = tab.title.ifBlank { if (tab.url.isBlank()) "New Tab" else tab.url },
+            title = tab.title.ifBlank { if (tab.url.isBlank()) context.getString(R.string.new_tab) else tab.url },
             faviconUrl = tab.faviconUrl,
             canGoBack = navigation?.first ?: false,
             canGoForward = navigation?.second ?: false,
@@ -798,7 +799,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 id = tabId,
                 profileId = profileId,
                 url = url,
-                title = if (url.isBlank()) "New Tab" else url,
+                title = if (url.isBlank()) context.getString(R.string.new_tab) else url,
                 isPrivate = isPrivate
             )
             repository.saveTab(newTab)
@@ -814,7 +815,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 id = tabId,
                 profileId = if (_isPrivateMode.value) "private_session" else _currentProfileId.value,
                 url = "",
-                title = "New Tab",
+                title = context.getString(R.string.new_tab),
                 isPrivate = _isPrivateMode.value
             )
         activateTab(tab, autoDismiss)
@@ -928,7 +929,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         val parsedUrl = UrlSanitizer.sanitize(rawParsedUrl, stripTrackingParams.value)
         val secureUrl = UrlUtils.applyHttpsMode(parsedUrl, httpsMode.value)
         if (secureUrl == null) {
-            Toast.makeText(context, "HTTPS-only mode blocked this insecure address", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.https_only_blocked_address), Toast.LENGTH_SHORT).show()
             return
         }
         if (secureUrl.isNotBlank()) {
@@ -1048,14 +1049,15 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         recordedHistoryUrls.remove(tabId)
         failedMainFrameUrls.remove(tabId)
         httpsFallbackUrls.remove(tabId)
-        _activeTabState.update { it?.copy(url = "", title = "New Tab", progress = 0, isLoading = false) }
+        val newTabTitle = context.getString(R.string.new_tab)
+        _activeTabState.update { it?.copy(url = "", title = newTabTitle, progress = 0, isLoading = false) }
         if (tabId.isNotBlank()) {
             viewModelScope.launch {
                 _webViewActionEvent.emit(WebViewAction.StopLoading(targetTabId = tabId))
                 _webViewActionEvent.emit(WebViewAction.LoadUrl("about:blank", targetTabId = tabId))
                 val cur = currentTabs.value.find { it.id == tabId }
                 if (cur != null) {
-                    repository.saveTab(cur.copy(url = "", title = "New Tab", lastAccessedAt = System.currentTimeMillis()))
+                    repository.saveTab(cur.copy(url = "", title = newTabTitle, lastAccessedAt = System.currentTimeMillis()))
                 }
             }
         }
@@ -1322,11 +1324,11 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 val currentBm = bookmarks.value.find { it.url == url }
                 if (currentBm != null) {
                     repository.deleteBookmark(currentBm)
-                    Toast.makeText(context, "Bookmark removed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.toast_bookmark_removed), Toast.LENGTH_SHORT).show()
                 }
             } else {
                 repository.addBookmark(bookmarkProfileId, tab.title.ifBlank { url }, url)
-                Toast.makeText(context, "Bookmark added", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.toast_bookmark_added), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -1340,7 +1342,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     fun updateBookmark(bookmark: Bookmark) {
         viewModelScope.launch {
             repository.updateBookmark(bookmark)
-            Toast.makeText(context, "Bookmark updated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_bookmark_updated), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1348,7 +1350,8 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         val tabId = _activeTabId.value
         val tab = _activeTabState.value
         if (tabId.isBlank() || tab == null || tab.url.isBlank() || tab.url == "about:blank") return
-        val docName = tab.title.takeIf { it.isNotBlank() && it != "New Tab" }
+        val newTabTitle = context.getString(R.string.new_tab)
+        val docName = tab.title.takeIf { it.isNotBlank() && it != "New Tab" && it != newTabTitle }
             ?: UrlUtils.extractDomain(tab.url).ifBlank { "Feather_Page" }
         viewModelScope.launch {
             _webViewActionEvent.emit(
@@ -1367,7 +1370,8 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
         val profileId = _currentProfileId.value
         val archiveDir = java.io.File(java.io.File(context.filesDir, "offline_pages"), profileId).apply { mkdirs() }
-        val baseTitle = (tab.title.takeIf { it.isNotBlank() && it != "New Tab" }
+        val newTabTitle = context.getString(R.string.new_tab)
+        val baseTitle = (tab.title.takeIf { it.isNotBlank() && it != "New Tab" && it != newTabTitle }
             ?: UrlUtils.extractDomain(tab.url).ifBlank { "page" })
             .replace(Regex("[^a-zA-Z0-9._-]+"), "_")
             .trim('_')
@@ -1397,12 +1401,12 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                                 )
                                 Toast.makeText(
                                     context,
-                                    "Saved offline page (${savedFile.name}) — tap in Downloads to open",
+                                    context.getString(R.string.toast_saved_offline, savedFile.name),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
                         } else {
-                            Toast.makeText(context, "Unable to save offline archive for this page", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.toast_offline_failed), Toast.LENGTH_SHORT).show()
                         }
                     },
                     targetTabId = tabId
@@ -1424,12 +1428,12 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 }
                 putExtra(Intent.EXTRA_TEXT, cleanShareUrl)
             }
-            val chooser = Intent.createChooser(shareIntent, "Share page").apply {
+            val chooser = Intent.createChooser(shareIntent, context.getString(R.string.share_page_chooser)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(chooser)
         } catch (e: Exception) {
-            Toast.makeText(context, "Unable to share link", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_share_failed), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1439,7 +1443,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         if (rawUrl.isBlank() || rawUrl == "about:blank") return
         val cleanUrl = UrlSanitizer.sanitize(rawUrl, stripTrackingParams.value)
         val label = tab.title.takeIf { it.isNotBlank() && it != rawUrl }
-            ?: UrlUtils.extractDomain(cleanUrl).ifBlank { "Website" }
+            ?: UrlUtils.extractDomain(cleanUrl).ifBlank { context.getString(R.string.default_website_label) }
 
         try {
             val launchIntent = Intent(Intent.ACTION_VIEW, Uri.parse(cleanUrl)).apply {
@@ -1457,13 +1461,13 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             if (androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
                 val requested = androidx.core.content.pm.ShortcutManagerCompat.requestPinShortcut(context, shortcut, null)
                 if (!requested) {
-                    Toast.makeText(context, "Home screen shortcuts are disabled by your launcher", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.toast_shortcuts_disabled), Toast.LENGTH_SHORT).show()
                 }
             } else {
-                Toast.makeText(context, "Your launcher does not support pinned shortcuts", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.toast_shortcuts_unsupported), Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
-            Toast.makeText(context, "Unable to add shortcut: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_shortcut_failed, e.localizedMessage ?: ""), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1490,7 +1494,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             repository.clearHistoryForProfile(_currentProfileId.value)
             recordedHistoryUrls.clear()
             _recentlyClosedTabs.update { list -> list.filterNot { it.profileId == _currentProfileId.value } }
-            Toast.makeText(context, "History cleared", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_history_cleared), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1578,7 +1582,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                                     fileSizeBytes = item.fileSizeBytes
                                 )
                             }
-                            Toast.makeText(context, "This download is no longer available", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.toast_download_unavailable), Toast.LENGTH_SHORT).show()
                             return
                         }
                         val statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
@@ -1586,11 +1590,11 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                             DownloadManager.STATUS_PENDING,
                             DownloadManager.STATUS_RUNNING,
                             DownloadManager.STATUS_PAUSED -> {
-                                Toast.makeText(context, "Download is still in progress", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.toast_download_in_progress), Toast.LENGTH_SHORT).show()
                                 return
                             }
                             DownloadManager.STATUS_FAILED -> {
-                                Toast.makeText(context, "This download failed", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.toast_download_failed_item), Toast.LENGTH_SHORT).show()
                                 return
                             }
                             DownloadManager.STATUS_SUCCESSFUL -> {
@@ -1619,7 +1623,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 val archivePath = targetUri.path
                 val archiveFile = archivePath?.let { java.io.File(it) }
                 if (archiveFile == null || !archiveFile.exists()) {
-                    Toast.makeText(context, "Offline page file was deleted", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.toast_offline_file_deleted), Toast.LENGTH_SHORT).show()
                     return
                 }
                 dismissSheet()
@@ -1633,7 +1637,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             }
             context.startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(context, "Cannot open file: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_cannot_open_file, e.message ?: ""), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1651,13 +1655,13 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                         putString("User-Agent", userAgent)
                     })
                 }
-                val chooser = Intent.createChooser(intent, "Download with...").apply {
+                val chooser = Intent.createChooser(intent, context.getString(R.string.download_with_chooser)).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(chooser)
                 // The external app owns the file and its lifecycle. Do not add a
                 // misleading local record that Feather cannot open or track.
-                Toast.makeText(context, "Opening downloader for $filename...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.toast_opening_downloader, filename), Toast.LENGTH_SHORT).show()
                 return
             } catch (e: Exception) {
                 // Fallback to built-in if no external downloader resolved
@@ -1676,7 +1680,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 }
                 WebViewProfileManager.cookieForUrl(downloadProfileId, url)
                     ?.let { addRequestHeader("Cookie", it) }
-                setDescription("Downloading $filename")
+                setDescription(context.getString(R.string.download_desc_downloading, filename))
                 setTitle(filename)
                 setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, filename)
@@ -1701,9 +1705,9 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                     status = "DOWNLOADING"
                 )
             }
-            Toast.makeText(context, "Downloading $filename...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_downloading_file, filename), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(context, "Download failed: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_download_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1756,8 +1760,12 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 clearDownloads = downloads,
                 targetProfileId = if (currentProfileOnly) activeProfile else null
             )
-            val scopeLabel = if (currentProfileOnly) "active profile" else "all profiles"
-            Toast.makeText(context, "Cleared selected data for $scopeLabel", Toast.LENGTH_SHORT).show()
+            val scopeLabel = if (currentProfileOnly) {
+                context.getString(R.string.scope_active_profile)
+            } else {
+                context.getString(R.string.scope_all_profiles)
+            }
+            Toast.makeText(context, context.getString(R.string.cleared_data_toast, scopeLabel), Toast.LENGTH_SHORT).show()
             dismissSheet()
         }
     }

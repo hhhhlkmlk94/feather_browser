@@ -1,15 +1,16 @@
 package com.example.weather
 
 import android.content.Context
+import com.example.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 
 class WeatherRepository(
-    context: Context,
-    private val ipLocationProvider: IpLocationProvider = DefaultIpLocationProvider(),
-    private val weatherProvider: WeatherProvider = OpenMeteoWeatherProvider()
+    private val context: Context,
+    private val ipLocationProvider: IpLocationProvider = DefaultIpLocationProvider(context),
+    private val weatherProvider: WeatherProvider = OpenMeteoWeatherProvider(context)
 ) {
     private val sharedPrefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -68,7 +69,7 @@ class WeatherRepository(
                 if (cached != null) {
                     _weatherState.value = WeatherUiState.Offline(cached)
                 } else {
-                    _weatherState.value = WeatherUiState.Error("Unable to locate approximate area via IP")
+                    _weatherState.value = WeatherUiState.Error(context.getString(R.string.weather_err_ip_location))
                 }
                 return
             }
@@ -88,14 +89,14 @@ class WeatherRepository(
                 if (cached != null) {
                     _weatherState.value = WeatherUiState.Offline(cached)
                 } else {
-                    _weatherState.value = WeatherUiState.Error("Weather forecast currently unavailable")
+                    _weatherState.value = WeatherUiState.Error(context.getString(R.string.weather_err_unavailable))
                 }
             }
         } catch (e: Exception) {
             if (cached != null) {
                 _weatherState.value = WeatherUiState.Offline(cached)
             } else {
-                _weatherState.value = WeatherUiState.Error(e.message ?: "Failed to fetch weather")
+                _weatherState.value = WeatherUiState.Error(e.message ?: context.getString(R.string.weather_err_failed))
             }
         }
     }
@@ -126,12 +127,13 @@ class WeatherRepository(
             val iconName = json.optString("weatherIcon", WeatherIcon.CLEAR_DAY.name)
             val icon = try { WeatherIcon.valueOf(iconName) } catch (e: Exception) { WeatherIcon.CLEAR_DAY }
 
+            val localAreaFallback = context.getString(R.string.weather_local_area)
             WeatherData(
-                locationName = json.optString("locationName", "Local Area"),
+                locationName = json.optString("locationName", localAreaFallback),
                 countryName = json.optString("countryName", ""),
                 temperatureCelsius = json.optDouble("temperatureCelsius", 20.0),
                 feelsLikeCelsius = if (json.has("feelsLikeCelsius")) json.optDouble("feelsLikeCelsius") else null,
-                condition = json.optString("condition", "Clear"),
+                condition = json.optString("condition", context.getString(R.string.weather_cond_clear)),
                 humidityPercent = if (json.has("humidityPercent")) json.optInt("humidityPercent") else null,
                 windSpeedKmh = if (json.has("windSpeedKmh")) json.optDouble("windSpeedKmh") else null,
                 weatherIcon = icon,
@@ -162,8 +164,9 @@ class WeatherRepository(
         val raw = sharedPrefs.getString(KEY_CACHED_LOCATION, null) ?: return null
         return try {
             val json = JSONObject(raw)
+            val localAreaFallback = context.getString(R.string.weather_local_area)
             IpLocation(
-                city = json.optString("city", "Local Area"),
+                city = json.optString("city", localAreaFallback),
                 region = json.optString("region", "").ifBlank { null },
                 country = json.optString("country", ""),
                 latitude = json.optDouble("lat", 0.0),

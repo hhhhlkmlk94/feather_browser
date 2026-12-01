@@ -1,17 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Feather</string>
+    <string name="app_name_full">Feather Browser</string>
+    <string name="app_name_private">Feather Private</string>
     <string name="search_or_enter_url">Search or enter URL</string>
+    <string name="search_or_type_url">Search or type URL</string>
     <string name="new_tab">New Tab</string>
     <string name="new_private_tab">New Private Tab</string>
+    <string name="private_tab_short">Private Tab</string>
+    <string name="leave_private">Leave Private</string>
     <string name="close_tab">Close Tab</string>
     <string name="bookmarks">Bookmarks</string>
     <string name="history">History</string>
     <string name="downloads">Downloads</string>
     <string name="settings">Settings</string>
     <string name="privacy_shield">Privacy Shield</string>
+    <string name="shield_short">Shield</string>
     <string name="profiles">Profiles</string>
     <string name="switch_profile">Switch Profile</string>
     <string name="create_profile">Create Profile</string>
     <string name="find_in_page">Find in Page</string>
     <string name="desktop_site">Desktop Site</string>
+    <string name="mobile_site">Mobile Site</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="action_create">Create</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_done">Done</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_search">Search</string>
+    <string name="action_back">Back</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_home">Home</string>
+    <string name="action_menu">Menu</string>
+    <string name="action_go">Go</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_allow_once">Allow Once</string>
+    <string name="action_block">Block</string>
+    <string name="action_leave">Leave</string>
+    <string name="back_to_browser">Back to Browser</string>
+
+    <!-- Profiles & Defaults -->
+    <string name="default_profile_personal">Personal</string>
+    <string name="personal_profile">Personal Profile</string>
+    <string name="active_profile">Active Profile</string>
+    <string name="current_profile">Current Profile</string>
+    <string name="private_mode">Private Mode</string>
+    <string name="mobile_bookmarks">Mobile Bookmarks</string>
+    <string name="folder_all">All</string>
+    <string name="folder_reading_list">Reading List</string>
+    <string name="folder_work">Work</string>
+    <string name="folder_dev_docs">Dev &amp; Docs</string>
+
+    <!-- Enum Display Names & Descriptions -->
+    <string name="search_engine_google">Google</string>
+    <string name="search_engine_duckduckgo">DuckDuckGo</string>
+    <string name="search_engine_bing">Bing</string>
+    <string name="search_engine_brave">Brave Search</string>
+
+    <string name="theme_mode_system">System Default</string>
+    <string name="theme_mode_light">Light Theme</string>
+    <string name="theme_mode_dark">Dark Theme</string>
+    <string name="theme_mode_amoled">AMOLED Black</string>
+
+    <string name="new_tab_style_productivity">Dashboard</string>
+    <string name="new_tab_style_minimalist">Zen Minimal</string>
+
+    <string name="toolbar_pos_bottom">Bottom (Ergonomic)</string>
+    <string name="toolbar_pos_bottom_desc">Easy one-handed thumb reachability</string>
+    <string name="toolbar_pos_top">Top (Classic)</string>
+    <string name="toolbar_pos_top_desc">Traditional address bar layout at the top</string>
+
+    <string name="reader_theme_light">Crisp Light</string>
+    <string name="reader_theme_sepia">Warm Paper</string>
+    <string name="reader_theme_nordic">Nordic Slate</string>
+    <string name="reader_theme_amoled">OLED Black</string>
+
+    <string name="download_provider_builtin">Built-in Manager</string>
+    <string name="download_provider_builtin_desc">Standard system download manager</string>
+    <string name="download_provider_external">External / Ask Every Time</string>
+    <string name="download_provider_external_desc">Open 1DM, ADM, IDM, or system app chooser</string>
+
+    <string name="fp_default_name">Native Mobile (Android)</string>
+    <string name="fp_default_desc">Standard Android Chromium mobile browser identity</string>
+    <string name="fp_windows_name">Windows 11 Workstation (Chrome)</string>
+    <string name="fp_windows_desc">High-spec Windows 11 desktop running Google Chrome</string>
+    <string name="fp_mac_name">macOS Sequoia (Chrome)</string>
+    <string name="fp_mac_desc">Apple Silicon Mac running Google Chrome desktop</string>
+    <string name="fp_samsung_name">Samsung Galaxy S24 Ultra</string>
+    <string name="fp_samsung_desc">Modern flagship Samsung mobile Chrome identity</string>
+    <string name="fp_linux_name">Linux Workstation (Chrome)</string>
+    <string name="fp_linux_desc">Clean Linux x86_64 desktop running Google Chrome</string>
+    <string name="fp_pixel_name">Google Pixel 9 Pro</string>
+    <string name="fp_pixel_desc">Pure Google Pixel Android 15 mobile Chrome identity</string>
+
+    <!-- Address Bar & Navigation -->
+    <string name="secure_https">Secure HTTPS</string>
+    <string name="insecure_http">Insecure HTTP</string>
+    <string name="shield_active">Shield Active</string>
+    <string name="stop_loading">Stop Loading</string>
+    <string name="reload_page">Reload Page</string>
+    <string name="reader_mode">Reader Mode</string>
+    <string name="bookmarked">Bookmarked</string>
+    <string name="bookmark_this_page">Bookmark this page</string>
+    <string name="search_suggestions_header">%1$s Suggestions</string>
+    <string name="paste_and_go_prefix">Paste &amp; Go: </string>
+    <string name="paste_and_search_prefix">Paste &amp; Search: </string>
+    <string name="bang_shortcut">Bang Shortcut</string>
+    <string name="bang_open_provider">Open %1$s</string>
+    <string name="bang_search_provider">Search %1$s for \"%2$s\"</string>
+    <string name="open_url">Open URL</string>
+    <string name="open_prefix">Open </string>
+    <string name="search_prefix">Search </string>
+    <string name="insert_into_search_bar">Insert into search bar</string>
+    <string name="close_search">Close search</string>
+
+    <!-- Menu Sheet -->
+    <string name="bookmark_short">Bookmark</string>
+    <string name="saved_short">Saved</string>
+    <string name="text_size">Text Size</string>
+    <string name="reopen_closed_tab">Reopen Closed Tab</string>
+    <string name="share_page">Share Page</string>
+    <string name="qr_code_for_page">QR Code for Page</string>
+    <string name="print_save_pdf">Print / Save as PDF</string>
+    <string name="save_page_offline">Save Page Offline (.mht)</string>
+    <string name="add_to_home_screen">Add to Home Screen</string>
+    <string name="clear_browsing_data">Clear Browsing Data</string>
+    <string name="exit_browser">Exit Browser</string>
+
+    <!-- Context Menu -->
+    <string name="image_details">Image Details</string>
+    <string name="link_details">Link Details</string>
+    <string name="link_options">Link Options</string>
+    <string name="open_in_new_tab">Open in new tab</string>
+    <string name="open_in_background_tab">Open in background tab</string>
+    <string name="open_in_new_private_tab">Open in new private tab</string>
+    <string name="copy_link_address">Copy link address</string>
+    <string name="copy_link_text">Copy link text (\"%1$s\")</string>
+    <string name="share_link">Share link</string>
+    <string name="show_qr_for_link">Show QR code for link</string>
+    <string name="image_options">Image Options</string>
+    <string name="open_image_in_new_tab">Open image in new tab</string>
+    <string name="download_image">Download image</string>
+    <string name="copy_image_address">Copy image address</string>
+    <string name="share_image_link">Share image link</string>
+    <string name="share_image">Share image</string>
+
+    <!-- Bookmarks Screen -->
+    <string name="bookmarks_profile_count">%1$s profile (%2$d saved)</string>
+    <string name="import_bookmarks">Import Bookmarks</string>
+    <string name="export_bookmarks">Export Bookmarks</string>
+    <string name="search_bookmarks_hint">Search bookmarks or folders…</string>
+    <string name="no_bookmarks_yet">No bookmarks in this profile yet</string>
+    <string name="no_matching_bookmarks">No matching bookmarks</string>
+    <string name="edit_bookmark">Edit Bookmark</string>
+    <string name="delete_bookmark">Delete bookmark</string>
+    <string name="bookmark_title_label">Title</string>
+    <string name="bookmark_url_label">URL</string>
+    <string name="bookmark_folder_label">Folder</string>
+    <string name="bookmarks_exported_success">Exported %1$d bookmarks successfully</string>
+    <string name="bookmarks_export_failed">Export failed: %1$s</string>
+    <string name="selected_file_empty">Selected file is empty</string>
+    <string name="bookmarks_import_failed">Import failed: %1$s</string>
+    <string name="bookmarks_imported_success">Imported %1$d bookmarks successfully</string>
+
+    <!-- History Screen -->
+    <string name="browsing_history">Browsing History</string>
+    <string name="history_profile_count">%1$s profile (%2$d visits)</string>
+    <string name="clear_all">Clear All</string>
+    <string name="search_history_hint">Search history…</string>
+    <string name="no_history_yet">No browsing history in this profile</string>
+    <string name="no_matching_history">No matching history entries</string>
+    <string name="delete_entry">Delete entry</string>
+    <string name="clear_history_title">Clear History?</string>
+    <string name="clear_history_message">This will permanently clear all browsing history in the %1$s profile.</string>
+
+    <!-- Downloads Screen -->
+    <string name="downloads_count">%1$d files recorded</string>
+    <string name="no_downloads_yet">No downloaded files yet</string>
+    <string name="download_status_downloading">Downloading…</string>
+    <string name="download_status_failed">Download failed</string>
+    <string name="delete_record">Delete record</string>
+
+    <!-- Find in Page -->
+    <string name="find_in_page_hint">Find in page…</string>
+    <string name="clear_search_query">Clear search query</string>
+    <string name="previous_match">Previous match</string>
+    <string name="next_match">Next match</string>
+    <string name="close_find_in_page">Close find in page</string>
+
+    <!-- New Tab Page -->
+    <string name="feather_logo">Feather Logo</string>
+    <string name="tagline_private">Isolated session • Zero history saved</string>
+    <string name="tagline_minimal">Clean • Lightweight • Fast</string>
+    <string name="tagline_productivity">Lightweight • Isolated Profiles • Tracker-Free</string>
+    <string name="quick_shortcuts">QUICK SHORTCUTS</string>
+    <string name="add_shortcut">Add Shortcut</string>
+    <string name="saved_bookmarks">SAVED BOOKMARKS</string>
+    <string name="edit_quick_shortcut">Edit Quick Shortcut</string>
+    <string name="add_quick_shortcut">Add Quick Shortcut</string>
+    <string name="shortcut_title_label">Title / Name</string>
+    <string name="shortcut_url_label">URL (e.g. google.com)</string>
+
+    <!-- Weather Widget -->
+    <string name="weather_unavailable_offline">Weather unavailable offline</string>
+    <string name="weather_locating">Locating your area…</string>
+    <string name="weather_fetching">Fetching IP-based weather forecast</string>
+    <string name="weather_location">Location</string>
+    <string name="weather_refresh">Refresh weather</string>
+    <string name="weather_feels_like">Feels like %1$s</string>
+    <string name="weather_humidity">Humidity %1$d%%</string>
+    <string name="weather_wind">Wind %1$d km/h</string>
+    <string name="weather_cached">Cached</string>
+    <string name="weather_showing_cached">Showing cached forecast</string>
+    <string name="weather_unavailable">Weather unavailable</string>
+    <string name="weather_err_ip_location">Unable to locate approximate area via IP</string>
+    <string name="weather_err_unavailable">Weather forecast currently unavailable</string>
+    <string name="weather_err_failed">Failed to fetch weather</string>
+    <string name="weather_local_area">Local Area</string>
+    <string name="weather_cond_clear">Clear</string>
+    <string name="weather_cond_clear_sky">Clear Sky</string>
+    <string name="weather_cond_mainly_clear">Mainly Clear</string>
+    <string name="weather_cond_partly_cloudy">Partly Cloudy</string>
+    <string name="weather_cond_overcast">Overcast</string>
+    <string name="weather_cond_foggy">Foggy</string>
+    <string name="weather_cond_drizzle">Drizzle</string>
+    <string name="weather_cond_freezing_drizzle">Freezing Drizzle</string>
+    <string name="weather_cond_rain">Rain</string>
+    <string name="weather_cond_heavy_rain">Heavy Rain</string>
+    <string name="weather_cond_freezing_rain">Freezing Rain</string>
+    <string name="weather_cond_snow_fall">Snow Fall</string>
+    <string name="weather_cond_snow_grains">Snow Grains</string>
+    <string name="weather_cond_rain_showers">Rain Showers</string>
+    <string name="weather_cond_snow_showers">Snow Showers</string>
+    <string name="weather_cond_thunderstorm">Thunderstorm</string>
+    <string name="weather_cond_thunderstorm_hail">Thunderstorm &amp; Hail</string>
+    <string name="weather_cond_fair">Fair</string>
+
+    <!-- Privacy Shield Dialog -->
+    <string name="protections_active">Protections active</string>
+    <string name="protections_paused">Protections paused</string>
+    <string name="block_trackers_on_site">Block Trackers &amp; Ads on this site</string>
+    <string name="disabled_for_compatibility">Disabled for compatibility</string>
+    <string name="requests_blocked_on_page">%1$d requests blocked on this page</string>
+    <string name="blocked_on_page">Blocked on Page</string>
+    <string name="total_blocked_all_time">Total Blocked (All-time)</string>
+    <string name="stat_trackers">Trackers</string>
+    <string name="stat_ads_promos">Ads &amp; Promos</string>
+    <string name="stat_data_saved">Data Saved</string>
+    <string name="global_blocker_title">Global Ad &amp; Tracker Blocker</string>
+    <string name="global_blocker_desc">Intercepts ad networks, analytics beacons and trackers locally</string>
+    <string name="url_sanitizer_title">URL Tracking Sanitizer</string>
+    <string name="url_sanitizer_stripped_count">Stripped %1$d tracking parameter(s) this session</string>
+    <string name="url_sanitizer_desc">Strips utm_*, fbclid, gclid, and click trackers before loading</string>
+    <string name="cookie_decliner_title">Cookie Banner Auto-Decliner</string>
+    <string name="cookie_decliner_desc">Auto-rejects GDPR/cookie consent popups and restores page scrolling</string>
+    <string name="reset_all_time_stats">Reset All-Time Stats</string>
+
+    <!-- Profile Manager -->
+    <string name="profiles_title">Browser Profiles &amp; Identities</string>
+    <string name="profiles_subtitle_isolated">Separate cookies, site storage, and device fingerprints</string>
+    <string name="profiles_subtitle_shared">Separate history and bookmarks; WebView cookies are shared on this device</string>
+    <string name="profile_new">New</string>
+    <string name="webview_isolation_warning">This WebView version does not support isolated profiles. Update Android System WebView to get separate cookies and site storage per profile.</string>
+    <string name="protected_by_device_lock">Protected by Device Lock</string>
+    <string name="profile_active_badge">ACTIVE</string>
+    <string name="profile_tag_proxy"> · Proxy</string>
+    <string name="profile_tag_webrtc"> · WebRTC Shield</string>
+    <string name="profile_tag_adblock_off"> · Ad block off</string>
+    <string name="edit_profile_fingerprint_desc">Edit profile, fingerprint, and privacy</string>
+    <string name="delete_profile">Delete Profile</string>
+    <string name="profiles_footer_hint">Tap the fingerprint icon to edit the profile name, identity, privacy defaults, custom user-agent, or to clear its cookies.</string>
+    <string name="delete_profile_title">Delete Profile?</string>
+    <string name="delete_profile_msg_isolated">Deleting \'%1$s\' permanently erases its tabs, history, bookmarks, downloads, and its isolated cookies/site storage.</string>
+    <string name="delete_profile_msg_shared">Deleting \'%1$s\' permanently erases its tabs, history, bookmarks, and downloads. This WebView version shares cookies between profiles.</string>
+    <string name="delete_data_and_profile">Delete Data &amp; Profile</string>
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="profile_name_label">Profile Name</string>
+    <string name="custom_ua_label">Custom User-Agent (optional)</string>
+    <string name="custom_ua_hint">Leave empty to use the preset</string>
+    <string name="custom_ua_support">Only change this if a site needs a specific identity. A blank value uses the fingerprint preset.</string>
+    <string name="privacy_defaults_title">Privacy defaults</string>
+    <string name="privacy_defaults_desc">These apply to this profile\'s tabs and can also be changed from Settings.</string>
+    <string name="ad_blocking_title">Ad blocking</string>
+    <string name="ad_blocking_desc">Block ads and trackers in this profile</string>
+    <string name="block_3p_cookies_title">Block third-party cookies</string>
+    <string name="block_3p_cookies_desc">Stop cross-site cookie tracking</string>
+    <string name="bg_playback_title">Background playback</string>
+    <string name="bg_playback_desc">Keep audio/video playing when this tab is hidden</string>
+    <string name="webrtc_shield_title">WebRTC IP leak shield</string>
+    <string name="webrtc_shield_desc">Block STUN local/public IP discovery across WebRTC peer connections</string>
+    <string name="lock_profile_title">Lock profile with Device PIN / Biometric</string>
+    <string name="lock_profile_desc_secure">Require Android screen lock credential before opening this profile</string>
+    <string name="lock_profile_desc_unsecure">Set a screen lock PIN/fingerprint in Android Settings to enable</string>
+    <string name="per_profile_proxy_label">Per-Profile Proxy (optional)</string>
+    <string name="per_profile_proxy_hint">socks5://127.0.0.1:9050 or http://host:8080</string>
+    <string name="proxy_err_invalid">Enter a valid proxy (e.g. socks5://127.0.0.1:9050 or http://10.0.0.2:8080)</string>
+    <string name="proxy_err_unsupported">Note: WebView proxy override is not supported by this system WebView version</string>
+    <string name="proxy_support_desc">Routes this profile\'s traffic &amp; DNS through SOCKS5 (e.g. Orbot/Tor) or HTTP proxy. Leave empty for direct connection.</string>
+    <string name="proxy_chip_orbot">Orbot / Tor (9050)</string>
+    <string name="proxy_chip_direct">Direct</string>
+    <string name="isolated_hardware_seed">Isolated Hardware Seed</string>
+    <string name="hardware_seed_id">Canvas/WebGL/Audio ID: #%1$s</string>
+    <string name="action_rotate">Rotate</string>
+    <string name="fingerprint_identity_title">Browser fingerprint &amp; identity</string>
+    <string name="fingerprint_identity_desc">Choose the device identity presented to websites for this profile.</string>
+    <string name="cookie_isolation_warning">Cookie isolation needs a newer Android System WebView. On this version, clearing cookies affects the shared WebView jar.</string>
+    <string name="clear_profile_cookies_btn">Clear cookies &amp; site data for this profile</string>
+    <string name="save_profile">Save Profile</string>
+    <string name="clear_site_data_title">Clear site data?</string>
+    <string name="clear_site_data_msg">This removes cookies and site storage for \'%1$s\'. History, bookmarks, and downloads are not deleted.</string>
+    <string name="clear_data_btn">Clear data</string>
+    <string name="create_new_profile_title">Create New Profile</string>
+    <string name="profile_name_hint">e.g., Dev, Travel, Banking</string>
+    <string name="profile_icon_label">Profile Icon</string>
+    <string name="profile_color_label">Theme Color</string>
+    <string name="profile_fingerprint_label">Browser Fingerprint &amp; Identity</string>
+    <string name="unlock_profile_title">Unlock %1$s</string>
+    <string name="unlock_profile_desc">Authenticate with your device PIN, pattern, or biometric to open this isolated profile.</string>
+
+    <!-- QR Code Dialog -->
+    <string name="qr_share_title">Share via QR Code</string>
+    <string name="qr_code_for_url">QR Code for %1$s</string>
+    <string name="qr_scan_hint">Scan with another phone\'s camera to open instantly</string>
+    <string name="qr_too_long_error">This URL is too long to encode into a compact offline QR code. Use Share or Copy Link instead.</string>
+    <string name="link_copied_clipboard">Link copied to clipboard</string>
+
+    <!-- Reader Mode -->
+    <string name="tts_unavailable">Text-to-Speech engine is initializing or unavailable</string>
+    <string name="tts_error">Unable to read aloud on this device</string>
+    <string name="exit_reader_mode">Exit Reader Mode</string>
+    <string name="reader_mode_caps">READER MODE</string>
+    <string name="reader_article">Article</string>
+    <string name="stop_read_aloud">Stop Read Aloud</string>
+    <string name="listen_to_article">Listen to Article</string>
+    <string name="typography_appearance">Typography &amp; Appearance</string>
+    <string name="article_text_label">Article Text</string>
+    <string name="article_copied">Article copied to clipboard</string>
+    <string name="copy_text">Copy Text</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_sans">Sans</string>
+    <string name="reader_meta_info">⏱️ %1$d min read (%2$d words)</string>
+    <string name="reader_fallback_content">Unable to extract formatted article content for this page. The page may not contain long-form text or may be an interactive web application.</string>
+
+    <!-- Settings Screen -->
+    <string name="section_appearance">APPEARANCE &amp; THEME</string>
+    <string name="theme_mode_title">Theme Mode</string>
+    <string name="theme_mode_desc">Choose between Light, Dark, or AMOLED true pitch black</string>
+    <string name="material_you_title">Material You Dynamic Colors</string>
+    <string name="material_you_desc">Extracts accent tones from system wallpaper</string>
+    <string name="toolbar_position_title">Toolbar Position</string>
+    <string name="toolbar_position_desc">Choose between the compact floating command dock or classic top bar</string>
+    <string name="default_text_zoom_title">Default Web Page Text Zoom</string>
+    <string name="default_text_zoom_desc">Adjusts text scale across websites (%1$d%%)</string>
+
+    <string name="section_new_tab">NEW TAB PAGE</string>
+    <string name="layout_style_title">Layout Style</string>
+    <string name="layout_style_desc">Customize the look and density of the home tab</string>
+    <string name="weather_widget_title">Local Weather Widget</string>
+    <string name="weather_widget_desc">Shows real-time weather on Home screen (Productivity &amp; Zen Minimal mode, zero location permissions needed)</string>
+    <string name="temp_unit_title">Temperature Unit</string>
+    <string name="temp_unit_fahrenheit">Displaying in Fahrenheit (°F)</string>
+    <string name="temp_unit_celsius">Displaying in Celsius (°C)</string>
+
+    <string name="section_search_general">SEARCH &amp; GENERAL</string>
+    <string name="default_search_engine">Default Search Engine</string>
+
+    <string name="section_media">MEDIA &amp; BACKGROUND PLAYBACK</string>
+    <string name="bg_play_setting_title">Background Play (YouTube &amp; Media)</string>
+    <string name="bg_play_setting_desc">Keep audio and video playing when switching tabs or minimizing the browser</string>
+
+    <string name="section_downloads">DOWNLOADS &amp; EXTERNAL TOOLS</string>
+    <string name="download_provider_title">Download Provider</string>
+    <string name="download_provider_desc">Choose whether to download files using the built-in manager or open your installed external download manager (1DM, ADM, IDM, Aria2, etc.)</string>
+
+    <string name="section_privacy">PRIVACY &amp; SECURITY</string>
+    <string name="ad_blocker_setting_title">Ad &amp; Tracker Blocker</string>
+    <string name="ad_blocker_setting_desc">Native rule engine intercepts ads, tracking beacons &amp; telemetry</string>
+    <string name="block_cookies_setting_title">Block 3rd-Party Cookies</string>
+    <string name="block_cookies_setting_desc">Prevents cross-site tracking and profiling</string>
+    <string name="strip_params_setting_title">Strip Link Tracking Parameters</string>
+    <string name="strip_params_setting_desc">Automatically removes utm_*, fbclid, gclid, msclkid, and affiliate tracking tokens from URLs</string>
+    <string name="gpc_dnt_setting_title">Global Privacy Control (GPC) &amp; DNT</string>
+    <string name="gpc_dnt_setting_desc">Sends navigator.globalPrivacyControl and Do Not Track signals asking sites not to sell or share data</string>
+    <string name="cookie_popups_setting_title">Hide Cookie Consent Popups</string>
+    <string name="cookie_popups_setting_desc">Automatically declines non-essential cookie banners (OneTrust, Cookiebot, Didomi, Quantcast) and hides consent overlays</string>
+    <string name="https_enforcement_title">HTTPS Enforcement</string>
+    <string name="https_mode_prefer">Prefer HTTPS</string>
+    <string name="https_mode_only">HTTPS Only</string>
+    <string name="https_mode_standard">Standard</string>
+    <string name="clear_data_cache_btn">Clear Browsing Data &amp; Cache</string>
+
+    <string name="section_about">ABOUT &amp; ENGINE</string>
+    <string name="about_version_summary">Version %1$s • Jetpack Compose M3 • Multi-Profile Identities &amp; Adblock</string>
+    <string name="engine_info_label">Engine Info:</string>
+    <string name="webview_pkg_format">%1$s (%2$s)</string>
+    <string name="webview_pkg_default">Android System WebView</string>
+    <string name="webview_ver_standard">Standard</string>
+    <string name="about_dev_source">About Developer &amp; Source Code</string>
+    <string name="about_github_repo">aanneion/feather_browser on GitHub</string>
+    <string name="open_github_repo">Open GitHub Repository</string>
+
+    <!-- Clear Browsing Data Dialog -->
+    <string name="clear_data_dialog_title">Clear Browsing Data</string>
+    <string name="clear_data_profile_scope">Profile scope:</string>
+    <string name="clear_data_all_profiles">All Profiles</string>
+    <string name="clear_data_categories_prompt">Select the data categories you would like to purge:</string>
+    <string name="clear_cat_history">Browsing History</string>
+    <string name="clear_cat_cookies">Cookies &amp; Site Storage</string>
+    <string name="clear_cat_cache">Cached Images &amp; Files</string>
+    <string name="clear_cat_downloads">Downloads &amp; Offline Archives</string>
+    <string name="clear_data_confirm">Clear Data</string>
+    <string name="scope_active_profile">active profile</string>
+    <string name="scope_all_profiles">all profiles</string>
+    <string name="cleared_data_toast">Cleared selected data for %1$s</string>
+
+    <!-- Tabs Manager -->
+    <string name="tabs_private_count">Private (%1$d)</string>
+    <string name="tabs_profile_count">%1$s (%2$d)</string>
+    <string name="filter_open_tabs">Filter Open Tabs</string>
+    <string name="toggle_private_mode">Toggle Private Mode</string>
+    <string name="close_all">Close All</string>
+    <string name="filter_tabs_hint">Filter %1$d open tabs…</string>
+    <string name="clear_filter">Clear filter</string>
+    <string name="no_open_tabs">No open tabs</string>
+    <string name="no_matching_tabs">No open tabs matching \"%1$s\"</string>
+    <string name="close_tab_manager">Close Tab Manager</string>
+    <string name="return_to_webpage">Return to Webpage</string>
+    <string name="open_new_tab">Open New Tab</string>
+    <string name="close_all_tabs_title">Close all tabs?</string>
+    <string name="close_all_tabs_msg">Are you sure you want to close all open tabs?</string>
+    <string name="playing_media">Playing media</string>
+
+    <!-- WebView & Permissions & Errors -->
+    <string name="select_file">Select File</string>
+    <string name="print_unavailable">Print service unavailable on this device</string>
+    <string name="print_failed">Unable to print page: %1$s</string>
+    <string name="https_only_blocked_link">HTTPS-only mode blocked this insecure link</string>
+    <string name="https_only_blocked_address">HTTPS-only mode blocked this insecure address</string>
+    <string name="this_site">This site</string>
+    <string name="this_website">This website</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_microphone">Microphone</string>
+    <string name="perm_drm">Protected Media (DRM)</string>
+    <string name="site_permission_title">Site Permission (%1$s)</string>
+    <string name="site_permission_msg">%1$s wants to access: %2$s</string>
+    <string name="location_access_title">Location Access (%1$s)</string>
+    <string name="location_access_msg">%1$s wants to know your device location for this session.</string>
+    <string name="leave_site_title">Leave site?</string>
+    <string name="leave_site_msg">Changes you made may not be saved.</string>
+
+    <!-- Error Page HTML -->
+    <string name="html_lang">en</string>
+    <string name="err_title_dns">This site can’t be reached</string>
+    <string name="err_title_refused">Unable to connect</string>
+    <string name="err_title_timeout">Connection timed out</string>
+    <string name="err_title_ssl">Secure Connection Failed</string>
+    <string name="err_title_default">Website not reachable</string>
+    <string name="err_desc_dns">Check if &lt;strong&gt;%1$s&lt;/strong&gt; is spelled correctly, or search for it using your search engine.</string>
+    <string name="err_desc_refused">The server at &lt;strong&gt;%1$s&lt;/strong&gt; refused the connection or is currently offline.</string>
+    <string name="err_desc_timeout">The server took too long to respond. Your connection might be slow or interrupted.</string>
+    <string name="err_desc_ssl">The security certificate presented by &lt;strong&gt;%1$s&lt;/strong&gt; could not be verified.</string>
+    <string name="err_desc_default">An error occurred while attempting to load &lt;strong&gt;%1$s&lt;/strong&gt; (%2$s).</string>
+    <string name="err_code_label">ERROR: %1$s</string>
+    <string name="err_btn_retry">Try Again</string>
+    <string name="err_btn_search">Search for this address</string>
+    <string name="err_btn_home">Go to Home Page</string>
+
+    <!-- Toasts & Misc ViewModel / Media -->
+    <string name="toast_cookies_cleared">Cookies and site data cleared</string>
+    <string name="toast_fingerprint_rotated">Generated new hardware fingerprint identity</string>
+    <string name="toast_auth_required">Authentication required to open locked profile</string>
+    <string name="toast_bookmark_removed">Bookmark removed</string>
+    <string name="toast_bookmark_added">Bookmark added</string>
+    <string name="toast_bookmark_updated">Bookmark updated</string>
+    <string name="toast_saved_offline">Saved offline page (%1$s) — tap in Downloads to open</string>
+    <string name="toast_offline_failed">Unable to save offline archive for this page</string>
+    <string name="share_page_chooser">Share page</string>
+    <string name="toast_share_failed">Unable to share link</string>
+    <string name="default_website_label">Website</string>
+    <string name="toast_shortcuts_disabled">Home screen shortcuts are disabled by your launcher</string>
+    <string name="toast_shortcuts_unsupported">Your launcher does not support pinned shortcuts</string>
+    <string name="toast_shortcut_failed">Unable to add shortcut: %1$s</string>
+    <string name="toast_history_cleared">History cleared</string>
+    <string name="toast_download_unavailable">This download is no longer available</string>
+    <string name="toast_download_in_progress">Download is still in progress</string>
+    <string name="toast_download_failed_item">This download failed</string>
+    <string name="toast_offline_file_deleted">Offline page file was deleted</string>
+    <string name="toast_cannot_open_file">Cannot open file: %1$s</string>
+    <string name="download_with_chooser">Download with…</string>
+    <string name="toast_opening_downloader">Opening downloader for %1$s…</string>
+    <string name="download_desc_downloading">Downloading %1$s</string>
+    <string name="toast_downloading_file">Downloading %1$s…</string>
+    <string name="toast_download_failed">Download failed: %1$s</string>
+    <string name="toast_opened_background_tab">Opened in background tab</string>
+    <string name="toast_link_copied">Link address copied</string>
+    <string name="toast_link_text_copied">Link text copied</string>
+    <string name="toast_image_copied">Image address copied</string>
+
+    <!-- Media Service & Notification -->
+    <string name="media_channel_name">Media Playback</string>
+    <string name="media_channel_desc">Background audio and media playback controls</string>
+    <string name="media_playback_fallback">Media Playback</string>
+    <string name="media_playing_fallback">Media Playing</string>
+    <string name="media_playing_audio">Playing Audio</string>
+    <string name="media_youtube_video">YouTube Video</string>
+    <string name="media_action_play">Play</string>
+    <string name="media_action_pause">Pause</string>
+    <string name="media_action_previous">Previous</string>
+    <string name="media_action_next">Next</string>
 </resources>

@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.*
 import com.example.data.model.Bookmark
 import com.example.data.model.BrowserProfile
@@ -292,7 +294,7 @@ fun UnifiedBottomCommandBar(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "${searchEngine.displayName} Suggestions",
+                                text = stringResource(R.string.search_suggestions_header, stringResource(searchEngine.displayNameRes)),
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
@@ -328,6 +330,7 @@ fun UnifiedBottomCommandBar(
                             val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                 effectiveClip.startsWith("https://", ignoreCase = true) ||
                                 (!effectiveClip.contains(" ") && effectiveClip.contains("."))
+                            val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                             item(key = "dock_clipboard_paste_item") {
                                 Row(
                                     modifier = Modifier
@@ -342,7 +345,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.ContentPasteGo,
-                                        contentDescription = "Paste & Go",
+                                        contentDescription = stringResource(R.string.paste_and_go_prefix),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -350,7 +353,7 @@ fun UnifiedBottomCommandBar(
                                     Text(
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
-                                            append(if (clipIsUrl) "Paste & Go: " else "Paste & Search: ")
+                                            append(pastePrefix)
                                             pop()
                                             append(effectiveClip.take(72))
                                         },
@@ -376,6 +379,11 @@ fun UnifiedBottomCommandBar(
 
                         // Instant !bang shortcut indicator
                         if (bangMatch != null) {
+                            val bangText = if (bangMatch.queryText.isBlank()) {
+                                stringResource(R.string.bang_open_provider, bangMatch.providerName)
+                            } else {
+                                stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
+                            }
                             item(key = "dock_bang_shortcut_item") {
                                 Row(
                                     modifier = Modifier
@@ -390,7 +398,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.FlashOn,
-                                        contentDescription = "Bang Shortcut",
+                                        contentDescription = stringResource(R.string.bang_shortcut),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -400,11 +408,7 @@ fun UnifiedBottomCommandBar(
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
                                             append("${bangMatch.trigger} ")
                                             pop()
-                                            if (bangMatch.queryText.isBlank()) {
-                                                append("Open ${bangMatch.providerName}")
-                                            } else {
-                                                append("Search ${bangMatch.providerName} for \"${bangMatch.queryText}\"")
-                                            }
+                                            append(bangText)
                                         },
                                         fontSize = 14.sp,
                                         color = MaterialTheme.colorScheme.onSurface,
@@ -428,6 +432,7 @@ fun UnifiedBottomCommandBar(
 
                         // If user typed a direct URL, provide direct navigation option
                         if (trimmedQuery.isNotBlank() && looksLikeUrl) {
+                            val openPrefix = stringResource(R.string.open_prefix)
                             item(key = "dock_direct_url_item") {
                                 Row(
                                     modifier = Modifier
@@ -441,14 +446,14 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Public,
-                                        contentDescription = "Open URL",
+                                        contentDescription = stringResource(R.string.open_url),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = buildAnnotatedString {
-                                            append("Open ")
+                                            append(openPrefix)
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
                                             append(trimmedQuery)
                                             pop()
@@ -475,6 +480,7 @@ fun UnifiedBottomCommandBar(
 
                         // Direct search query item
                         if (trimmedQuery.isNotBlank() && bangMatch == null) {
+                            val searchPrefix = stringResource(R.string.search_prefix)
                             item(key = "dock_direct_search_item") {
                                 Row(
                                     modifier = Modifier
@@ -488,14 +494,14 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = stringResource(R.string.action_search),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = buildAnnotatedString {
-                                            append("Search ")
+                                            append(searchPrefix)
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                                             append("\"$trimmedQuery\"")
                                             pop()
@@ -636,7 +642,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.NorthWest,
-                                        contentDescription = "Insert query into search",
+                                        contentDescription = stringResource(R.string.insert_into_search_bar),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -707,7 +713,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Close search",
+                                contentDescription = stringResource(R.string.close_search),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -730,7 +736,7 @@ fun UnifiedBottomCommandBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Search,
-                                    contentDescription = "Search",
+                                    contentDescription = stringResource(R.string.action_search),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -756,7 +762,7 @@ fun UnifiedBottomCommandBar(
                                     decorationBox = { innerTextField ->
                                         if (inputText.text.isEmpty()) {
                                             Text(
-                                                text = "Search or type URL",
+                                                text = stringResource(R.string.search_or_type_url),
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                                 fontSize = 14.sp,
                                                 maxLines = 1
@@ -790,7 +796,7 @@ fun UnifiedBottomCommandBar(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Clear,
-                                            contentDescription = "Clear",
+                                            contentDescription = stringResource(R.string.action_clear),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(16.dp)
                                         )
@@ -804,7 +810,7 @@ fun UnifiedBottomCommandBar(
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                            contentDescription = "Go",
+                                            contentDescription = stringResource(R.string.action_go),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -832,7 +838,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = stringResource(R.string.action_back),
                                 tint = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
                                 modifier = Modifier.size(19.dp)
                             )
@@ -851,7 +857,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Forward",
+                                contentDescription = stringResource(R.string.action_forward),
                                 tint = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
                                 modifier = Modifier.size(19.dp)
                             )
@@ -870,7 +876,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Home,
-                                contentDescription = "Home",
+                                contentDescription = stringResource(R.string.action_home),
                                 tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -936,7 +942,7 @@ fun UnifiedBottomCommandBar(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
                                                 imageVector = if (activeTab?.isSecure == true) Icons.Default.Lock else Icons.Default.LockOpen,
-                                                contentDescription = if (activeTab?.isSecure == true) "Secure HTTPS" else "Insecure HTTP",
+                                                contentDescription = if (activeTab?.isSecure == true) stringResource(R.string.secure_https) else stringResource(R.string.insecure_http),
                                                 tint = if (activeTab?.isSecure == true) Color(0xFF10B981) else Color(0xFFEF4444),
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -955,7 +961,7 @@ fun UnifiedBottomCommandBar(
                                 } else {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = stringResource(R.string.action_search),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                         modifier = Modifier.size(15.dp)
                                     )
@@ -963,10 +969,11 @@ fun UnifiedBottomCommandBar(
                                 }
 
                                 // Domain / URL / Title display
-                                val displayText = remember(activeTab?.url, activeTab?.title) {
+                                val placeholderText = stringResource(R.string.search_or_type_url)
+                                val displayText = remember(activeTab?.url, activeTab?.title, placeholderText) {
                                     val url = activeTab?.url ?: ""
                                     if (url.isBlank() || url == "about:blank") {
-                                        "Search or type URL"
+                                        placeholderText
                                     } else {
                                         try {
                                             val uri = android.net.Uri.parse(url)
@@ -996,7 +1003,7 @@ fun UnifiedBottomCommandBar(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
-                                                contentDescription = "Stop",
+                                                contentDescription = stringResource(R.string.stop_loading),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -1008,7 +1015,7 @@ fun UnifiedBottomCommandBar(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Refresh,
-                                                contentDescription = "Reload",
+                                                contentDescription = stringResource(R.string.reload_page),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -1076,7 +1083,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.MoreVert,
-                                contentDescription = "Menu",
+                                contentDescription = stringResource(R.string.action_menu),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )

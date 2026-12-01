@@ -21,9 +21,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.browser.*
 import com.example.data.model.*
 import com.example.media.MediaSessionManager
@@ -103,8 +105,8 @@ fun BrowserScreen(
         }
         @Suppress("DEPRECATION")
         val confirmIntent = keyguard.createConfirmDeviceCredentialIntent(
-            "Unlock ${target.displayName}",
-            "Authenticate with your device PIN, pattern, or biometric to open this isolated profile."
+            authContext.getString(R.string.unlock_profile_title, target.displayName),
+            authContext.getString(R.string.unlock_profile_desc)
         )
         if (confirmIntent != null) {
             try {
@@ -382,7 +384,7 @@ fun BrowserScreen(
                         id = activeTabId,
                         profileId = activeTabProfileId ?: "default",
                         url = activeTabUrl ?: "",
-                        title = activeTabTitle ?: "New Tab",
+                        title = activeTabTitle ?: stringResource(R.string.new_tab),
                         isDesktopMode = activeTabIsDesktop ?: false,
                         isPrivate = activeTabIsPrivate ?: false
                     )
@@ -588,7 +590,7 @@ fun BrowserScreen(
             }
             BookmarksScreen(
                 bookmarks = bookmarks,
-                profileName = currentProfile?.displayName ?: "Personal",
+                profileName = currentProfile?.displayName ?: stringResource(R.string.default_profile_personal),
                 onNavigate = {
                     viewModel.navigateTo(it)
                     viewModel.dismissSheet()
@@ -596,11 +598,11 @@ fun BrowserScreen(
                 onDeleteBookmark = { viewModel.deleteBookmark(it) },
                 onUpdateBookmark = { viewModel.updateBookmark(it) },
                 onExportBookmarks = {
-                    viewModel.exportBookmarksHtml(currentProfile?.displayName ?: "Feather")
+                    viewModel.exportBookmarksHtml(currentProfile?.displayName ?: context.getString(R.string.app_name))
                 },
                 onImportBookmarks = { content ->
                     viewModel.importBookmarks(content) { count ->
-                        Toast.makeText(context, "Imported $count bookmarks successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.bookmarks_imported_success, count), Toast.LENGTH_SHORT).show()
                     }
                 },
                 onDismiss = { viewModel.dismissSheet() },
@@ -618,7 +620,7 @@ fun BrowserScreen(
             }
             HistoryScreen(
                 history = history,
-                profileName = currentProfile?.displayName ?: "Personal",
+                profileName = currentProfile?.displayName ?: stringResource(R.string.default_profile_personal),
                 onNavigate = {
                     viewModel.navigateTo(it)
                     viewModel.dismissSheet()
@@ -706,7 +708,7 @@ fun BrowserScreen(
             },
             onOpenInBackground = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = true)
-                android.widget.Toast.makeText(context, "Opened in background tab", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, context.getString(R.string.toast_opened_background_tab), android.widget.Toast.LENGTH_SHORT).show()
             },
             onOpenInPrivateTab = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = false, isPrivate = true)
@@ -715,12 +717,12 @@ fun BrowserScreen(
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("URL", cleanUrl))
-                android.widget.Toast.makeText(context, "Link address copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, context.getString(R.string.toast_link_copied), android.widget.Toast.LENGTH_SHORT).show()
             },
             onCopyLinkText = { text ->
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link Text", text))
-                android.widget.Toast.makeText(context, "Link text copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, context.getString(R.string.toast_link_text_copied), android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareLink = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -728,7 +730,7 @@ fun BrowserScreen(
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, cleanUrl)
                 }
-                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share link"))
+                context.startActivity(android.content.Intent.createChooser(shareIntent, context.getString(R.string.share_link)))
             },
             onShowQrCode = { url, title ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -749,14 +751,14 @@ fun BrowserScreen(
             onCopyImageAddress = { imageUrl ->
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Image URL", imageUrl))
-                android.widget.Toast.makeText(context, "Image address copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, context.getString(R.string.toast_image_copied), android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareImage = { imageUrl ->
                 val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, imageUrl)
                 }
-                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share image"))
+                context.startActivity(android.content.Intent.createChooser(shareIntent, context.getString(R.string.share_image)))
             },
             onDismiss = { viewModel.dismissContextMenu() }
         )
@@ -815,7 +817,7 @@ fun BrowserScreen(
 
     if (showClearDataDialog) {
         ClearBrowsingDataDialog(
-            activeProfileName = currentProfile?.displayName ?: "Active Profile",
+            activeProfileName = currentProfile?.displayName ?: stringResource(R.string.active_profile),
             onConfirm = { history, cookies, cache, siteData, downloads, currentProfileOnly ->
                 viewModel.executeClearData(history, cookies, cache, siteData, downloads, currentProfileOnly)
                 showClearDataDialog = false

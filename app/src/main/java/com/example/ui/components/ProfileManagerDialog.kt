@@ -22,10 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.FingerprintPreset
 import com.example.data.model.BrowserProfile
 import com.example.privacy.ProfileProxyManager
@@ -68,16 +70,16 @@ fun ProfileManagerDialog(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Browser Profiles & Identities",
+                        text = stringResource(R.string.profiles_title),
                         fontSize = 19.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = if (isolationSupported) {
-                            "Separate cookies, site storage, and device fingerprints"
+                            stringResource(R.string.profiles_subtitle_isolated)
                         } else {
-                            "Separate history and bookmarks; WebView cookies are shared on this device"
+                            stringResource(R.string.profiles_subtitle_shared)
                         },
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -94,7 +96,7 @@ fun ProfileManagerDialog(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("New", fontSize = 13.sp)
+                    Text(stringResource(R.string.profile_new), fontSize = 13.sp)
                 }
             }
 
@@ -106,8 +108,7 @@ fun ProfileManagerDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "This WebView version does not support isolated profiles. " +
-                            "Update Android System WebView to get separate cookies and site storage per profile.",
+                        text = stringResource(R.string.webview_isolation_warning),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
@@ -191,7 +192,7 @@ fun ProfileManagerDialog(
                                             Spacer(modifier = Modifier.width(5.dp))
                                             Icon(
                                                 imageVector = Icons.Default.Lock,
-                                                contentDescription = "Protected by Device Lock",
+                                                contentDescription = stringResource(R.string.protected_by_device_lock),
                                                 tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(13.dp)
                                             )
@@ -203,7 +204,7 @@ fun ProfileManagerDialog(
                                                 color = pColor.copy(alpha = 0.2f)
                                             ) {
                                                 Text(
-                                                    text = "ACTIVE",
+                                                    text = stringResource(R.string.profile_active_badge),
                                                     fontSize = 9.5.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = pColor,
@@ -212,12 +213,16 @@ fun ProfileManagerDialog(
                                             }
                                         }
                                     }
+                                    val presetLabel = stringResource(preset.displayNameRes)
+                                    val proxyTag = stringResource(R.string.profile_tag_proxy)
+                                    val webrtcTag = stringResource(R.string.profile_tag_webrtc)
+                                    val adBlockOffTag = stringResource(R.string.profile_tag_adblock_off)
                                     Text(
                                         text = buildString {
-                                            append(preset.displayName)
-                                            if (profile.proxyUrl.isNotBlank()) append(" · Proxy")
-                                            if (profile.webRtcProtectionEnabled) append(" · WebRTC Shield")
-                                            if (!profile.adBlockEnabled) append(" · Ad block off")
+                                            append(presetLabel)
+                                            if (profile.proxyUrl.isNotBlank()) append(proxyTag)
+                                            if (profile.webRtcProtectionEnabled) append(webrtcTag)
+                                            if (!profile.adBlockEnabled) append(adBlockOffTag)
                                         },
                                         fontSize = 11.5.sp,
                                         fontWeight = FontWeight.Medium,
@@ -234,7 +239,7 @@ fun ProfileManagerDialog(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Fingerprint,
-                                        contentDescription = "Edit profile, fingerprint, and privacy",
+                                        contentDescription = stringResource(R.string.edit_profile_fingerprint_desc),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -247,7 +252,7 @@ fun ProfileManagerDialog(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Outlined.Delete,
-                                            contentDescription = "Delete Profile",
+                                            contentDescription = stringResource(R.string.delete_profile),
                                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -260,7 +265,7 @@ fun ProfileManagerDialog(
             }
 
             Text(
-                text = "Tap the fingerprint icon to edit the profile name, identity, privacy defaults, custom user-agent, or to clear its cookies.",
+                text = stringResource(R.string.profiles_footer_hint),
                 fontSize = 10.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp)
@@ -301,15 +306,16 @@ fun ProfileManagerDialog(
 
     // Delete Confirmation Dialog
     if (profileToDelete != null) {
+        val targetName = profileToDelete?.displayName ?: ""
         AlertDialog(
             onDismissRequest = { profileToDelete = null },
-            title = { Text("Delete Profile?") },
+            title = { Text(stringResource(R.string.delete_profile_title)) },
             text = {
                 Text(
                     if (isolationSupported) {
-                        "Deleting '${profileToDelete?.displayName}' permanently erases its tabs, history, bookmarks, downloads, and its isolated cookies/site storage."
+                        stringResource(R.string.delete_profile_msg_isolated, targetName)
                     } else {
-                        "Deleting '${profileToDelete?.displayName}' permanently erases its tabs, history, bookmarks, and downloads. This WebView version shares cookies between profiles."
+                        stringResource(R.string.delete_profile_msg_shared, targetName)
                     }
                 )
             },
@@ -321,12 +327,12 @@ fun ProfileManagerDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Delete Data & Profile")
+                    Text(stringResource(R.string.delete_data_and_profile))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { profileToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -384,7 +390,7 @@ fun EditProfileFingerprintDialog(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Edit Profile", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.edit_profile_title), fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -401,7 +407,7 @@ fun EditProfileFingerprintDialog(
                             displayName = it.replace("\\s+".toRegex(), " ")
                         }
                     },
-                    label = { Text("Profile Name") },
+                    label = { Text(stringResource(R.string.profile_name_label)) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -412,14 +418,14 @@ fun EditProfileFingerprintDialog(
                 OutlinedTextField(
                     value = customUserAgent,
                     onValueChange = { if (it.length <= 512) customUserAgent = it },
-                    label = { Text("Custom User-Agent (optional)") },
-                    placeholder = { Text("Leave empty to use the preset") },
+                    label = { Text(stringResource(R.string.custom_ua_label)) },
+                    placeholder = { Text(stringResource(R.string.custom_ua_hint)) },
                     minLines = 2,
                     maxLines = 3,
                     shape = RoundedCornerShape(12.dp),
                     supportingText = {
                         Text(
-                            "Only change this if a site needs a specific identity. A blank value uses the fingerprint preset.",
+                            stringResource(R.string.custom_ua_support),
                             fontSize = 10.5.sp
                         )
                     },
@@ -428,9 +434,9 @@ fun EditProfileFingerprintDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Privacy defaults", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.privacy_defaults_title), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "These apply to this profile's tabs and can also be changed from Settings.",
+                    stringResource(R.string.privacy_defaults_desc),
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -441,9 +447,9 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Ad blocking", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.ad_blocking_title), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            "Block ads and trackers in this profile",
+                            stringResource(R.string.ad_blocking_desc),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -459,9 +465,9 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Block third-party cookies", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.block_3p_cookies_title), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            "Stop cross-site cookie tracking",
+                            stringResource(R.string.block_3p_cookies_desc),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -477,9 +483,9 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Background playback", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.bg_playback_title), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            "Keep audio/video playing when this tab is hidden",
+                            stringResource(R.string.bg_playback_desc),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -495,9 +501,9 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("WebRTC IP leak shield", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.webrtc_shield_title), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            "Block STUN local/public IP discovery across WebRTC peer connections",
+                            stringResource(R.string.webrtc_shield_desc),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -514,12 +520,12 @@ fun EditProfileFingerprintDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Lock profile with Device PIN / Biometric", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                            Text(stringResource(R.string.lock_profile_title), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             Text(
                                 if (isDeviceSecure) {
-                                    "Require Android screen lock credential before opening this profile"
+                                    stringResource(R.string.lock_profile_desc_secure)
                                 } else {
-                                    "Set a screen lock PIN/fingerprint in Android Settings to enable"
+                                    stringResource(R.string.lock_profile_desc_unsecure)
                                 },
                                 fontSize = 10.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -538,17 +544,17 @@ fun EditProfileFingerprintDialog(
                 OutlinedTextField(
                     value = proxyUrl,
                     onValueChange = { if (it.length <= 256) proxyUrl = it },
-                    label = { Text("Per-Profile Proxy (optional)") },
-                    placeholder = { Text("socks5://127.0.0.1:9050 or http://host:8080") },
+                    label = { Text(stringResource(R.string.per_profile_proxy_label)) },
+                    placeholder = { Text(stringResource(R.string.per_profile_proxy_hint)) },
                     singleLine = true,
                     isError = !isProxyValid,
                     shape = RoundedCornerShape(12.dp),
                     supportingText = {
                         Text(
                             text = when {
-                                !isProxyValid -> "Enter a valid proxy (e.g. socks5://127.0.0.1:9050 or http://10.0.0.2:8080)"
-                                !proxySupported -> "Note: WebView proxy override is not supported by this system WebView version"
-                                else -> "Routes this profile's traffic & DNS through SOCKS5 (e.g. Orbot/Tor) or HTTP proxy. Leave empty for direct connection."
+                                !isProxyValid -> stringResource(R.string.proxy_err_invalid)
+                                !proxySupported -> stringResource(R.string.proxy_err_unsupported)
+                                else -> stringResource(R.string.proxy_support_desc)
                             },
                             fontSize = 10.5.sp
                         )
@@ -566,12 +572,12 @@ fun EditProfileFingerprintDialog(
                 ) {
                     AssistChip(
                         onClick = { proxyUrl = "socks5://127.0.0.1:9050" },
-                        label = { Text("Orbot / Tor (9050)", fontSize = 11.sp) }
+                        label = { Text(stringResource(R.string.proxy_chip_orbot), fontSize = 11.sp) }
                     )
                     if (proxyUrl.isNotBlank()) {
                         AssistChip(
                             onClick = { proxyUrl = "" },
-                            label = { Text("Direct", fontSize = 11.sp) }
+                            label = { Text(stringResource(R.string.proxy_chip_direct), fontSize = 11.sp) }
                         )
                     }
                 }
@@ -592,12 +598,15 @@ fun EditProfileFingerprintDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Isolated Hardware Seed",
+                                text = stringResource(R.string.isolated_hardware_seed),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "Canvas/WebGL/Audio ID: #${java.lang.Long.toUnsignedString(currentSeed, 16).takeLast(8).uppercase()}",
+                                text = stringResource(
+                                    R.string.hardware_seed_id,
+                                    java.lang.Long.toUnsignedString(currentSeed, 16).takeLast(8).uppercase()
+                                ),
                                 fontSize = 10.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -616,16 +625,16 @@ fun EditProfileFingerprintDialog(
                                 modifier = Modifier.size(15.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Rotate", fontSize = 11.5.sp)
+                            Text(stringResource(R.string.action_rotate), fontSize = 11.5.sp)
                         }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Browser fingerprint & identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.fingerprint_identity_title), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Choose the device identity presented to websites for this profile.",
+                    stringResource(R.string.fingerprint_identity_desc),
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -663,13 +672,13 @@ fun EditProfileFingerprintDialog(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = preset.displayName,
+                                        text = stringResource(preset.displayNameRes),
                                         fontSize = 13.sp,
                                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = preset.description,
+                                        text = stringResource(preset.descriptionRes),
                                         fontSize = 10.5.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -683,7 +692,7 @@ fun EditProfileFingerprintDialog(
                     Spacer(modifier = Modifier.height(12.dp))
                     if (!isolationSupported) {
                         Text(
-                            "Cookie isolation needs a newer Android System WebView. On this version, clearing cookies affects the shared WebView jar.",
+                            stringResource(R.string.cookie_isolation_warning),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -699,7 +708,7 @@ fun EditProfileFingerprintDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Clear cookies & site data for this profile")
+                        Text(stringResource(R.string.clear_profile_cookies_btn))
                     }
                 }
             }
@@ -724,12 +733,12 @@ fun EditProfileFingerprintDialog(
                 },
                 enabled = displayName.isNotBlank() && isProxyValid
             ) {
-                Text("Save Profile")
+                Text(stringResource(R.string.save_profile))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )
@@ -737,12 +746,9 @@ fun EditProfileFingerprintDialog(
     if (showClearConfirm && onClearData != null) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            title = { Text("Clear site data?") },
+            title = { Text(stringResource(R.string.clear_site_data_title)) },
             text = {
-                Text(
-                    "This removes cookies and site storage for '${profile.displayName}'. " +
-                        "History, bookmarks, and downloads are not deleted."
-                )
+                Text(stringResource(R.string.clear_site_data_msg, profile.displayName))
             },
             confirmButton = {
                 Button(
@@ -752,12 +758,12 @@ fun EditProfileFingerprintDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Clear data")
+                    Text(stringResource(R.string.clear_data_btn))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirm = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -797,7 +803,7 @@ fun CreateProfileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Create New Profile") },
+        title = { Text(stringResource(R.string.create_new_profile_title)) },
         text = {
             Column(
                 modifier = Modifier
@@ -812,8 +818,8 @@ fun CreateProfileDialog(
                             profileName = it.replace("\\s+".toRegex(), " ")
                         }
                     },
-                    label = { Text("Profile Name") },
-                    placeholder = { Text("e.g., Dev, Travel, Banking") },
+                    label = { Text(stringResource(R.string.profile_name_label)) },
+                    placeholder = { Text(stringResource(R.string.profile_name_hint)) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     supportingText = {
@@ -828,7 +834,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Profile Icon", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.profile_icon_label), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -857,7 +863,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Theme Color", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.profile_color_label), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -888,7 +894,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Browser Fingerprint & Identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.profile_fingerprint_label), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Column(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -922,13 +928,13 @@ fun CreateProfileDialog(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = preset.displayName,
+                                        text = stringResource(preset.displayNameRes),
                                         fontSize = 12.5.sp,
                                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = preset.description,
+                                        text = stringResource(preset.descriptionRes),
                                         fontSize = 10.5.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -948,12 +954,12 @@ fun CreateProfileDialog(
                 },
                 enabled = profileName.isNotBlank()
             ) {
-                Text("Create")
+                Text(stringResource(R.string.action_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )

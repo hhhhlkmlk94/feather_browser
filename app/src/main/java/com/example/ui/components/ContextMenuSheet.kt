@@ -16,10 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.ContextMenuData
 import com.example.browser.ContextMenuType
 import com.example.browser.UrlUtils
@@ -98,7 +100,7 @@ fun ContextMenuSheet(
                         val headerTitle = when {
                             !data.title.isNullOrBlank() -> data.title
                             domain.isNotBlank() -> domain
-                            else -> if (hasImage) "Image Details" else "Link Details"
+                            else -> if (hasImage) stringResource(R.string.image_details) else stringResource(R.string.link_details)
                         }
                         Text(
                             text = headerTitle,
@@ -122,7 +124,7 @@ fun ContextMenuSheet(
             // Link Actions
             if (hasLink) {
                 Text(
-                    text = "Link Options",
+                    text = stringResource(R.string.link_options),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
@@ -131,7 +133,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.OpenInNew,
-                    title = "Open in new tab",
+                    title = stringResource(R.string.open_in_new_tab),
                     testTag = "context_menu_open_new_tab",
                     onClick = {
                         onDismiss()
@@ -141,7 +143,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Tab,
-                    title = "Open in background tab",
+                    title = stringResource(R.string.open_in_background_tab),
                     testTag = "context_menu_open_background_tab",
                     onClick = {
                         onDismiss()
@@ -151,7 +153,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.VisibilityOff,
-                    title = "Open in new private tab",
+                    title = stringResource(R.string.open_in_new_private_tab),
                     testTag = "context_menu_open_private_tab",
                     onClick = {
                         onDismiss()
@@ -161,7 +163,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.ContentCopy,
-                    title = "Copy link address",
+                    title = stringResource(R.string.copy_link_address),
                     testTag = "context_menu_copy_link_address",
                     onClick = {
                         onDismiss()
@@ -170,9 +172,10 @@ fun ContextMenuSheet(
                 )
 
                 if (!data.title.isNullOrBlank()) {
+                    val previewText = "${data.title.take(24)}${if (data.title.length > 24) "..." else ""}"
                     ContextMenuActionItem(
                         icon = Icons.Outlined.TextFields,
-                        title = "Copy link text (\"${data.title.take(24)}${if (data.title.length > 24) "..." else ""}\")",
+                        title = stringResource(R.string.copy_link_text, previewText),
                         testTag = "context_menu_copy_link_text",
                         onClick = {
                             onDismiss()
@@ -183,7 +186,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Share,
-                    title = "Share link",
+                    title = stringResource(R.string.share_link),
                     testTag = "context_menu_share_link",
                     onClick = {
                         onDismiss()
@@ -194,7 +197,7 @@ fun ContextMenuSheet(
                 if (onShowQrCode != null) {
                     ContextMenuActionItem(
                         icon = Icons.Outlined.QrCode2,
-                        title = "Show QR code for link",
+                        title = stringResource(R.string.show_qr_for_link),
                         testTag = "context_menu_qr_link",
                         onClick = {
                             onDismiss()
@@ -214,7 +217,7 @@ fun ContextMenuSheet(
                 }
 
                 Text(
-                    text = "Image Options",
+                    text = stringResource(R.string.image_options),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
@@ -223,7 +226,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Image,
-                    title = "Open image in new tab",
+                    title = stringResource(R.string.open_image_in_new_tab),
                     testTag = "context_menu_open_image",
                     onClick = {
                         onDismiss()
@@ -233,7 +236,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Download,
-                    title = "Download image",
+                    title = stringResource(R.string.download_image),
                     testTag = "context_menu_download_image",
                     onClick = {
                         onDismiss()
@@ -243,7 +246,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Link,
-                    title = "Copy image address",
+                    title = stringResource(R.string.copy_image_address),
                     testTag = "context_menu_copy_image_address",
                     onClick = {
                         onDismiss()
@@ -253,7 +256,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Share,
-                    title = "Share image link",
+                    title = stringResource(R.string.share_image_link),
                     testTag = "context_menu_share_image",
                     onClick = {
                         onDismiss()

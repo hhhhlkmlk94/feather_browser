@@ -27,6 +27,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.browser.UrlUtils
 import com.example.data.model.BrowserProfile
 import com.example.data.model.BrowserTab
@@ -215,7 +217,15 @@ fun TabsManagerScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = if (isPrivateMode) "Private (${tabs.size})" else "${currentProfile?.displayName ?: "Personal"} (${tabs.size})",
+                                    text = if (isPrivateMode) {
+                                        stringResource(R.string.tabs_private_count, tabs.size)
+                                    } else {
+                                        stringResource(
+                                            R.string.tabs_profile_count,
+                                            currentProfile?.displayName ?: stringResource(R.string.default_profile_personal),
+                                            tabs.size
+                                        )
+                                    },
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = profileColor
@@ -240,7 +250,7 @@ fun TabsManagerScreen(
                         ) {
                             Icon(
                                 imageVector = if (isSearchVisible) Icons.Filled.SearchOff else Icons.Outlined.Search,
-                                contentDescription = "Filter Open Tabs",
+                                contentDescription = stringResource(R.string.filter_open_tabs),
                                 tint = if (isSearchVisible) profileColor else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -257,7 +267,7 @@ fun TabsManagerScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Restore,
-                                contentDescription = "Reopen Closed Tab",
+                                contentDescription = stringResource(R.string.reopen_closed_tab),
                                 tint = profileColor,
                                 modifier = Modifier.size(19.dp)
                             )
@@ -273,7 +283,7 @@ fun TabsManagerScreen(
                     ) {
                         Icon(
                             imageVector = if (isPrivateMode) Icons.Filled.VpnKey else Icons.Outlined.VpnKey,
-                            contentDescription = "Toggle Private Mode",
+                            contentDescription = stringResource(R.string.toggle_private_mode),
                             tint = if (isPrivateMode) Color(0xFF9333EA) else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
@@ -289,7 +299,7 @@ fun TabsManagerScreen(
                             modifier = Modifier.testTag("close_all_tabs_button")
                         ) {
                             Text(
-                                text = "Close All",
+                                text = stringResource(R.string.close_all),
                                 color = MaterialTheme.colorScheme.error,
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Medium
@@ -302,7 +312,7 @@ fun TabsManagerScreen(
                     OutlinedTextField(
                         value = tabSearchQuery,
                         onValueChange = { tabSearchQuery = it },
-                        placeholder = { Text("Filter ${tabs.size} open tabs...", fontSize = 13.sp) },
+                        placeholder = { Text(stringResource(R.string.filter_tabs_hint, tabs.size), fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
@@ -315,7 +325,7 @@ fun TabsManagerScreen(
                                 IconButton(onClick = { tabSearchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear filter",
+                                        contentDescription = stringResource(R.string.clear_filter),
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -347,7 +357,7 @@ fun TabsManagerScreen(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = if (tabs.isEmpty()) "No open tabs" else "No open tabs matching \"$tabSearchQuery\"",
+                                text = if (tabs.isEmpty()) stringResource(R.string.no_open_tabs) else stringResource(R.string.no_matching_tabs, tabSearchQuery),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -364,7 +374,7 @@ fun TabsManagerScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Reopen Closed Tab", fontSize = 13.sp)
+                                    Text(stringResource(R.string.reopen_closed_tab), fontSize = 13.sp)
                                 }
                             }
                         }
@@ -418,7 +428,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab Manager",
+                                contentDescription = stringResource(R.string.close_tab_manager),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp)
                             )
@@ -437,7 +447,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Return to Webpage",
+                                contentDescription = stringResource(R.string.return_to_webpage),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(26.dp)
                             )
@@ -458,7 +468,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Open New Tab",
+                                contentDescription = stringResource(R.string.open_new_tab),
                                 tint = Color.White,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -472,8 +482,8 @@ fun TabsManagerScreen(
     if (showCloseAllDialog) {
         AlertDialog(
             onDismissRequest = { showCloseAllDialog = false },
-            title = { Text("Close all tabs?") },
-            text = { Text("Are you sure you want to close all open tabs?") },
+            title = { Text(stringResource(R.string.close_all_tabs_title)) },
+            text = { Text(stringResource(R.string.close_all_tabs_msg)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -482,12 +492,12 @@ fun TabsManagerScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Close All")
+                    Text(stringResource(R.string.close_all))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showCloseAllDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -504,7 +514,8 @@ fun DownsideTabCard(
     isPlayingMedia: Boolean = false
 ) {
     val isHome = tab.url.isBlank() || tab.url == "about:blank"
-    val domain = if (isHome) "Home" else UrlUtils.extractDomain(tab.url)
+    val homeLabel = stringResource(R.string.action_home)
+    val domain = if (isHome) homeLabel else UrlUtils.extractDomain(tab.url)
     val isYouTube = tab.url.contains("youtube.com", ignoreCase = true) || tab.url.contains("youtu.be", ignoreCase = true)
 
     val cardBgColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
@@ -625,7 +636,7 @@ fun DownsideTabCard(
                     if (isPlayingMedia) {
                         Icon(
                             imageVector = Icons.Default.GraphicEq,
-                            contentDescription = "Playing media",
+                            contentDescription = stringResource(R.string.playing_media),
                             tint = profileColor,
                             modifier = Modifier
                                 .size(15.dp)
@@ -637,7 +648,7 @@ fun DownsideTabCard(
                     // Title
                     Text(
                         text = when {
-                            isHome -> "Home"
+                            isHome -> homeLabel
                             tab.title.isNotBlank() -> tab.title
                             else -> domain
                         },
@@ -670,7 +681,7 @@ fun DownsideTabCard(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab",
+                                contentDescription = stringResource(R.string.close_tab),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )

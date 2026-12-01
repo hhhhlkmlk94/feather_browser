@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -51,6 +52,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.*
 import com.example.data.model.Bookmark
 import com.example.data.model.BrowserProfile
@@ -218,7 +220,7 @@ fun AddressBar(
                 ) {
                     Icon(
                         imageVector = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
-                        contentDescription = "Switch Profile",
+                        contentDescription = stringResource(R.string.switch_profile),
                         tint = profileColor,
                         modifier = Modifier.size(20.dp)
                     )
@@ -236,7 +238,7 @@ fun AddressBar(
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
                         Icon(
                             imageVector = Icons.Default.Home,
-                            contentDescription = "Home",
+                            contentDescription = stringResource(R.string.action_home),
                             tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp)
                         )
@@ -301,7 +303,7 @@ fun AddressBar(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         imageVector = if (activeTab.isSecure) Icons.Default.Lock else Icons.Default.LockOpen,
-                                        contentDescription = if (activeTab.isSecure) "Secure HTTPS" else "Insecure HTTP",
+                                        contentDescription = if (activeTab.isSecure) stringResource(R.string.secure_https) else stringResource(R.string.insecure_http),
                                         tint = if (activeTab.isSecure) Color(0xFF10B981) else Color(0xFFEF4444),
                                         modifier = Modifier.size(15.dp)
                                     )
@@ -309,7 +311,7 @@ fun AddressBar(
                                         Spacer(modifier = Modifier.width(3.dp))
                                         Icon(
                                             imageVector = Icons.Default.Shield,
-                                            contentDescription = "Shield Active",
+                                            contentDescription = stringResource(R.string.shield_active),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(13.dp)
                                         )
@@ -327,7 +329,7 @@ fun AddressBar(
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = stringResource(R.string.action_search),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
                             )
@@ -356,7 +358,7 @@ fun AddressBar(
                             decorationBox = { innerTextField ->
                                 if (inputText.text.isEmpty() && !isEditing) {
                                     Text(
-                                        text = "Search or enter URL",
+                                        text = stringResource(R.string.search_or_enter_url),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                         fontSize = 14.sp,
                                         maxLines = 1,
@@ -411,7 +413,7 @@ fun AddressBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Clear,
-                                        contentDescription = "Clear",
+                                        contentDescription = stringResource(R.string.action_clear),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -426,7 +428,7 @@ fun AddressBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = "Go",
+                                        contentDescription = stringResource(R.string.action_go),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -441,7 +443,7 @@ fun AddressBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Stop Loading",
+                                    contentDescription = stringResource(R.string.stop_loading),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -455,7 +457,7 @@ fun AddressBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Reload Page",
+                                    contentDescription = stringResource(R.string.reload_page),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -479,7 +481,7 @@ fun AddressBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ChromeReaderMode,
-                                contentDescription = "Reader Mode",
+                                contentDescription = stringResource(R.string.reader_mode),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(19.dp)
                             )
@@ -496,7 +498,7 @@ fun AddressBar(
                         ) {
                             Icon(
                                 imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                                contentDescription = if (isBookmarked) "Bookmarked" else "Bookmark this page",
+                                contentDescription = if (isBookmarked) stringResource(R.string.bookmarked) else stringResource(R.string.bookmark_this_page),
                                 tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -604,7 +606,7 @@ fun AddressBar(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "${searchEngine.displayName} Suggestions",
+                                    text = stringResource(R.string.search_suggestions_header, stringResource(searchEngine.displayNameRes)),
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary
@@ -640,13 +642,14 @@ fun AddressBar(
                                 val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                     effectiveClip.startsWith("https://", ignoreCase = true) ||
                                     (!effectiveClip.contains(" ") && effectiveClip.contains("."))
+                                val pastePrefix = stringResource(if (clipIsUrl) R.string.paste_and_go_prefix else R.string.paste_and_search_prefix)
                                 item(key = "clipboard_paste_go_item") {
                                     SuggestionRow(
                                         icon = Icons.Outlined.ContentPasteGo,
                                         iconTint = MaterialTheme.colorScheme.primary,
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
-                                            append(if (clipIsUrl) "Paste & Go: " else "Paste & Search: ")
+                                            append(pastePrefix)
                                             pop()
                                             append(effectiveClip.take(72))
                                         },
@@ -660,6 +663,11 @@ fun AddressBar(
 
                             // Instant !bang shortcut indicator
                             if (bangMatch != null) {
+                                val bangText = if (bangMatch.queryText.isBlank()) {
+                                    stringResource(R.string.bang_open_provider, bangMatch.providerName)
+                                } else {
+                                    stringResource(R.string.bang_search_provider, bangMatch.providerName, bangMatch.queryText)
+                                }
                                 item(key = "bang_shortcut_item") {
                                     SuggestionRow(
                                         icon = Icons.Default.FlashOn,
@@ -668,11 +676,7 @@ fun AddressBar(
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
                                             append("${bangMatch.trigger} ")
                                             pop()
-                                            if (bangMatch.queryText.isBlank()) {
-                                                append("Open ${bangMatch.providerName}")
-                                            } else {
-                                                append("Search ${bangMatch.providerName} for \"${bangMatch.queryText}\"")
-                                            }
+                                            append(bangText)
                                         },
                                         trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                                         onTrailingClick = null,
@@ -684,12 +688,13 @@ fun AddressBar(
 
                             // If user typed a direct URL, provide direct navigation option
                             if (trimmedQuery.isNotBlank() && looksLikeUrl) {
+                                val openPrefix = stringResource(R.string.open_prefix)
                                 item(key = "direct_url_item") {
                                     SuggestionRow(
                                         icon = Icons.Default.Public,
                                         iconTint = MaterialTheme.colorScheme.primary,
                                         text = buildAnnotatedString {
-                                            append("Open ")
+                                            append(openPrefix)
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
                                             append(trimmedQuery)
                                             pop()
@@ -704,12 +709,13 @@ fun AddressBar(
 
                             // Direct search query item
                             if (trimmedQuery.isNotBlank() && bangMatch == null) {
+                                val searchPrefix = stringResource(R.string.search_prefix)
                                 item(key = "direct_search_item") {
                                     SuggestionRow(
                                         icon = Icons.Default.Search,
                                         iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         text = buildAnnotatedString {
-                                            append("Search ")
+                                            append(searchPrefix)
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                                             append("\"$trimmedQuery\"")
                                             pop()
@@ -843,7 +849,7 @@ private fun SuggestionRow(
             ) {
                 Icon(
                     imageVector = trailingIcon,
-                    contentDescription = "Insert into search bar",
+                    contentDescription = stringResource(R.string.insert_into_search_bar),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                     modifier = Modifier.size(16.dp)
                 )

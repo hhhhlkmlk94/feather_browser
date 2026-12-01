@@ -21,10 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.UrlUtils
 import com.example.data.model.Bookmark
 
@@ -81,9 +83,9 @@ fun BookmarksScreen(
                 context.contentResolver.openOutputStream(uri)?.use { os ->
                     os.write(content.toByteArray(Charsets.UTF_8))
                 }
-                Toast.makeText(context, "Exported ${bookmarks.size} bookmarks successfully", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.bookmarks_exported_success, bookmarks.size), Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(context, "Export failed: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.bookmarks_export_failed, e.localizedMessage ?: ""), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -99,10 +101,10 @@ fun BookmarksScreen(
                 if (content.isNotBlank()) {
                     onImportBookmarks(content)
                 } else {
-                    Toast.makeText(context, "Selected file is empty", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.selected_file_empty), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(context, "Import failed: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.bookmarks_import_failed, e.localizedMessage ?: ""), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -128,20 +130,20 @@ fun BookmarksScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = stringResource(R.string.back_to_browser),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Bookmarks",
+                                text = stringResource(R.string.bookmarks),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "$profileName profile (${bookmarks.size} saved)",
+                                text = stringResource(R.string.bookmarks_profile_count, profileName, bookmarks.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -155,7 +157,7 @@ fun BookmarksScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.FileDownload,
-                                contentDescription = "Import Bookmarks",
+                                contentDescription = stringResource(R.string.import_bookmarks),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -169,7 +171,7 @@ fun BookmarksScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.FileUpload,
-                                contentDescription = "Export Bookmarks",
+                                contentDescription = stringResource(R.string.export_bookmarks),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -179,11 +181,11 @@ fun BookmarksScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search bookmarks or folders...", fontSize = 13.sp) },
+                        placeholder = { Text(stringResource(R.string.search_bookmarks_hint), fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = stringResource(R.string.action_search),
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -192,7 +194,7 @@ fun BookmarksScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = stringResource(R.string.action_clear),
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -229,8 +231,13 @@ fun BookmarksScreen(
                                         }
                                     } else null,
                                     label = {
+                                        val displayFolder = when {
+                                            folder == "All" -> stringResource(R.string.folder_all)
+                                            folder.equals("Mobile Bookmarks", ignoreCase = true) -> stringResource(R.string.mobile_bookmarks)
+                                            else -> folder
+                                        }
                                         Text(
-                                            text = folder,
+                                            text = displayFolder,
                                             fontSize = 12.sp,
                                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
                                         )
@@ -266,9 +273,9 @@ fun BookmarksScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = if (searchQuery.isBlank() && selectedFolder == "All") {
-                            "No bookmarks in this profile yet"
+                            stringResource(R.string.no_bookmarks_yet)
                         } else {
-                            "No matching bookmarks"
+                            stringResource(R.string.no_matching_bookmarks)
                         },
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -370,7 +377,7 @@ fun BookmarksScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.Edit,
-                                        contentDescription = "Edit bookmark",
+                                        contentDescription = stringResource(R.string.edit_bookmark),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(17.dp)
                                     )
@@ -383,7 +390,7 @@ fun BookmarksScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete bookmark",
+                                    contentDescription = stringResource(R.string.delete_bookmark),
                                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -421,8 +428,13 @@ private fun EditBookmarkDialog(
         mutableStateOf(bookmark.folderName.ifBlank { "Mobile Bookmarks" })
     }
 
-    val suggestedFolders = remember(existingFolders) {
-        (listOf("Mobile Bookmarks", "Reading List", "Work", "Dev & Docs") + existingFolders)
+    val readingListLabel = stringResource(R.string.folder_reading_list)
+    val workLabel = stringResource(R.string.folder_work)
+    val devDocsLabel = stringResource(R.string.folder_dev_docs)
+    val mobileBookmarksLabel = stringResource(R.string.mobile_bookmarks)
+
+    val suggestedFolders = remember(existingFolders, readingListLabel, workLabel, devDocsLabel) {
+        (listOf("Mobile Bookmarks", readingListLabel, workLabel, devDocsLabel) + existingFolders)
             .map { it.trim() }
             .filter { it.isNotBlank() }
             .distinct()
@@ -431,13 +443,13 @@ private fun EditBookmarkDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit Bookmark", fontWeight = FontWeight.Bold) },
+        title = { Text(stringResource(R.string.edit_bookmark), fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") },
+                    label = { Text(stringResource(R.string.bookmark_title_label)) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -445,7 +457,7 @@ private fun EditBookmarkDialog(
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("URL") },
+                    label = { Text(stringResource(R.string.bookmark_url_label)) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -453,7 +465,7 @@ private fun EditBookmarkDialog(
                 OutlinedTextField(
                     value = folder,
                     onValueChange = { folder = it },
-                    label = { Text("Folder") },
+                    label = { Text(stringResource(R.string.bookmark_folder_label)) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -464,9 +476,14 @@ private fun EditBookmarkDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     items(suggestedFolders, key = { it }) { presetFolder ->
+                        val chipLabel = if (presetFolder.equals("Mobile Bookmarks", ignoreCase = true)) {
+                            mobileBookmarksLabel
+                        } else {
+                            presetFolder
+                        }
                         SuggestionChip(
                             onClick = { folder = presetFolder },
-                            label = { Text(presetFolder, fontSize = 11.5.sp) }
+                            label = { Text(chipLabel, fontSize = 11.5.sp) }
                         )
                     }
                 }
@@ -488,12 +505,12 @@ private fun EditBookmarkDialog(
                 },
                 enabled = url.isNotBlank()
             ) {
-                Text("Save")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )

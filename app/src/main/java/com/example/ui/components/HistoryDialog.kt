@@ -16,10 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.HistoryItem
 import java.text.SimpleDateFormat
 import java.util.*
@@ -68,20 +70,20 @@ fun HistoryScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = stringResource(R.string.back_to_browser),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Browsing History",
+                                text = stringResource(R.string.browsing_history),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "$profileName profile (${history.size} visits)",
+                                text = stringResource(R.string.history_profile_count, profileName, history.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -92,7 +94,7 @@ fun HistoryScreen(
                                 onClick = { showClearConfirmation = true },
                                 modifier = Modifier.testTag("clear_history_button")
                             ) {
-                                Text("Clear All", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+                                Text(stringResource(R.string.clear_all), color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                             }
                         }
                     }
@@ -101,11 +103,11 @@ fun HistoryScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search history...", fontSize = 13.sp) },
+                        placeholder = { Text(stringResource(R.string.search_history_hint), fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = stringResource(R.string.action_search),
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -114,7 +116,7 @@ fun HistoryScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = stringResource(R.string.action_clear),
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -153,7 +155,7 @@ fun HistoryScreen(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = if (searchQuery.isBlank()) "No browsing history in this profile" else "No matching history entries",
+                        text = if (searchQuery.isBlank()) stringResource(R.string.no_history_yet) else stringResource(R.string.no_matching_history),
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -241,7 +243,7 @@ fun HistoryScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Close,
-                                    contentDescription = "Delete entry",
+                                    contentDescription = stringResource(R.string.delete_entry),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -256,8 +258,8 @@ fun HistoryScreen(
     if (showClearConfirmation) {
         AlertDialog(
             onDismissRequest = { showClearConfirmation = false },
-            title = { Text("Clear History?", fontWeight = FontWeight.Bold) },
-            text = { Text("This will permanently clear all browsing history in the $profileName profile.") },
+            title = { Text(stringResource(R.string.clear_history_title), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.clear_history_message, profileName)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -266,12 +268,12 @@ fun HistoryScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Clear All")
+                    Text(stringResource(R.string.clear_all))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirmation = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )

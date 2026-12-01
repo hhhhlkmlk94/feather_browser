@@ -481,7 +481,8 @@ fun WebViewContainer(
                 }
             }
 
-            val chooserTitle = fileChooserParams?.title?.ifBlank { "Select File" } ?: "Select File"
+            val chooserTitle = fileChooserParams?.title?.ifBlank { context.getString(R.string.select_file) }
+                ?: context.getString(R.string.select_file)
             val chooserIntent = Intent.createChooser(contentIntent, chooserTitle)
 
             try {
@@ -621,10 +622,10 @@ fun WebViewContainer(
                                 android.print.PrintAttributes.Builder().build()
                             )
                         } else {
-                            android.widget.Toast.makeText(context, "Print service unavailable on this device", android.widget.Toast.LENGTH_SHORT).show()
+                            android.widget.Toast.makeText(context, context.getString(R.string.print_unavailable), android.widget.Toast.LENGTH_SHORT).show()
                         }
                     } catch (e: Throwable) {
-                        android.widget.Toast.makeText(context, "Unable to print page: ${e.localizedMessage}", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.print_failed, e.localizedMessage ?: ""), android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
                 is WebViewAction.SaveOfflineArchive -> {
@@ -1205,7 +1206,8 @@ fun WebViewContainer(
                                         errorCode = errCode,
                                         description = description,
                                         isDarkTheme = effectiveDark,
-                                        searchQueryUrl = activeSearchEngine.searchUrl
+                                        searchQueryUrl = activeSearchEngine.searchUrl,
+                                        context = context
                                     )
 
                                     view?.loadDataWithBaseURL(
@@ -1292,7 +1294,7 @@ fun WebViewContainer(
                                     } else {
                                         val upgradedUrl = com.example.browser.UrlUtils.applyHttpsMode(sanitizedUrl, currentHttpsMode)
                                         if (upgradedUrl == null) {
-                                            android.widget.Toast.makeText(context, "HTTPS-only mode blocked this insecure link", android.widget.Toast.LENGTH_SHORT).show()
+                                            android.widget.Toast.makeText(context, context.getString(R.string.https_only_blocked_link), android.widget.Toast.LENGTH_SHORT).show()
                                         } else {
                                             view?.loadUrl(upgradedUrl)
                                         }
@@ -1301,7 +1303,7 @@ fun WebViewContainer(
                                 }
                                 val secureUrl = com.example.browser.UrlUtils.applyHttpsMode(sanitizedUrl, currentHttpsMode)
                                 if (secureUrl == null) {
-                                    android.widget.Toast.makeText(context, "HTTPS-only mode blocked this insecure link", android.widget.Toast.LENGTH_SHORT).show()
+                                    android.widget.Toast.makeText(context, context.getString(R.string.https_only_blocked_link), android.widget.Toast.LENGTH_SHORT).show()
                                     return true
                                 }
                                 if (secureUrl != url) {
@@ -1442,13 +1444,13 @@ fun WebViewContainer(
                                     request.deny()
                                     return
                                 }
-                                val originLabel = request.origin?.host ?: request.origin?.toString() ?: "This site"
+                                val originLabel = request.origin?.host ?: request.origin?.toString() ?: context.getString(R.string.this_site)
                                 val resources = request.resources ?: emptyArray()
                                 val readable = resources.mapNotNull { res ->
                                     when (res) {
-                                        android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE -> "Camera"
-                                        android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE -> "Microphone"
-                                        android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID -> "Protected Media (DRM)"
+                                        android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE -> context.getString(R.string.perm_camera)
+                                        android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE -> context.getString(R.string.perm_microphone)
+                                        android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID -> context.getString(R.string.perm_drm)
                                         else -> null
                                     }
                                 }
@@ -1456,15 +1458,15 @@ fun WebViewContainer(
                                     request.deny()
                                     return
                                 }
-                                val profileLabel = currentProfile?.displayName ?: "Current Profile"
+                                val profileLabel = currentProfile?.displayName ?: context.getString(R.string.current_profile)
                                 try {
                                     android.app.AlertDialog.Builder(activity)
-                                        .setTitle("Site Permission ($profileLabel)")
-                                        .setMessage("$originLabel wants to access: ${readable.joinToString(", ")}")
-                                        .setPositiveButton("Allow") { _, _ ->
+                                        .setTitle(context.getString(R.string.site_permission_title, profileLabel))
+                                        .setMessage(context.getString(R.string.site_permission_msg, originLabel, readable.joinToString(", ")))
+                                        .setPositiveButton(context.getString(R.string.action_allow)) { _, _ ->
                                             try { request.grant(resources) } catch (_: Throwable) { request.deny() }
                                         }
-                                        .setNegativeButton("Block") { _, _ -> request.deny() }
+                                        .setNegativeButton(context.getString(R.string.action_block)) { _, _ -> request.deny() }
                                         .setOnCancelListener { request.deny() }
                                         .show()
                                 } catch (_: Throwable) {
@@ -1487,15 +1489,15 @@ fun WebViewContainer(
                                     callback.invoke(origin, false, false)
                                     return
                                 }
-                                val profileLabel = currentProfile?.displayName ?: "Current Profile"
+                                val profileLabel = currentProfile?.displayName ?: context.getString(R.string.current_profile)
                                 try {
                                     android.app.AlertDialog.Builder(activity)
-                                        .setTitle("Location Access ($profileLabel)")
-                                        .setMessage("${origin ?: "This website"} wants to know your device location for this session.")
-                                        .setPositiveButton("Allow Once") { _, _ ->
+                                        .setTitle(context.getString(R.string.location_access_title, profileLabel))
+                                        .setMessage(context.getString(R.string.location_access_msg, origin ?: context.getString(R.string.this_website)))
+                                        .setPositiveButton(context.getString(R.string.action_allow_once)) { _, _ ->
                                             callback.invoke(origin, true, false)
                                         }
-                                        .setNegativeButton("Block") { _, _ ->
+                                        .setNegativeButton(context.getString(R.string.action_block)) { _, _ ->
                                             callback.invoke(origin, false, false)
                                         }
                                         .setOnCancelListener {
@@ -1520,15 +1522,15 @@ fun WebViewContainer(
                                 }
                                 try {
                                     android.app.AlertDialog.Builder(activity)
-                                        .setTitle("Leave site?")
+                                        .setTitle(context.getString(R.string.leave_site_title))
                                         .setMessage(
                                             if (!message.isNullOrBlank()) message
-                                            else "Changes you made may not be saved."
+                                            else context.getString(R.string.leave_site_msg)
                                         )
-                                        .setPositiveButton("Leave") { _, _ ->
+                                        .setPositiveButton(context.getString(R.string.action_leave)) { _, _ ->
                                             result?.confirm()
                                         }
-                                        .setNegativeButton("Cancel") { _, _ ->
+                                        .setNegativeButton(context.getString(R.string.action_cancel)) { _, _ ->
                                             result?.cancel()
                                             view?.url?.let { currentActualUrl ->
                                                 viewModel.onUrlChanged(tabId, currentActualUrl)

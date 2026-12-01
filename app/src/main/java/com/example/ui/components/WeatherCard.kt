@@ -20,9 +20,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.*
 import com.example.weather.*
 import kotlin.math.roundToInt
@@ -69,7 +71,7 @@ fun WeatherCard(
                         )
                     } else {
                         WeatherErrorView(
-                            message = "Weather unavailable offline",
+                            message = stringResource(R.string.weather_unavailable_offline),
                             onRetry = onRefresh
                         )
                     }
@@ -109,13 +111,13 @@ private fun WeatherLoadingView() {
         Spacer(modifier = Modifier.width(FeatherDimensions.SpacingMedium))
         Column {
             Text(
-                text = "Locating your area...",
+                text = stringResource(R.string.weather_locating),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Fetching IP-based weather forecast",
+                text = stringResource(R.string.weather_fetching),
                 fontSize = 11.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -161,7 +163,7 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.LocationOn,
-                    contentDescription = "Location",
+                    contentDescription = stringResource(R.string.weather_location),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(15.dp)
                 )
@@ -181,7 +183,7 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.Refresh,
-                    contentDescription = "Refresh weather",
+                    contentDescription = stringResource(R.string.weather_refresh),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     modifier = Modifier.size(15.dp)
                 )
@@ -236,21 +238,21 @@ private fun WeatherSuccessView(
             Column(horizontalAlignment = Alignment.End) {
                 if (feelsLikeDisplay != null) {
                     Text(
-                        text = "Feels like $feelsLikeDisplay",
+                        text = stringResource(R.string.weather_feels_like, feelsLikeDisplay),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 if (weather.humidityPercent != null) {
                     Text(
-                        text = "Humidity ${weather.humidityPercent}%",
+                        text = stringResource(R.string.weather_humidity, weather.humidityPercent),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 if (weather.windSpeedKmh != null) {
                     Text(
-                        text = "Wind ${weather.windSpeedKmh.roundToInt()} km/h",
+                        text = stringResource(R.string.weather_wind, weather.windSpeedKmh.roundToInt()),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -266,13 +268,13 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.CloudOff,
-                    contentDescription = "Cached",
+                    contentDescription = stringResource(R.string.weather_cached),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     modifier = Modifier.size(12.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Showing cached forecast",
+                    text = stringResource(R.string.weather_showing_cached),
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -306,7 +308,7 @@ private fun WeatherErrorView(
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(
-                    text = "Weather unavailable",
+                    text = stringResource(R.string.weather_unavailable),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -323,7 +325,7 @@ private fun WeatherErrorView(
             onClick = onRetry,
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
         ) {
-            Text("Retry", fontSize = 12.sp)
+            Text(stringResource(R.string.action_retry), fontSize = 12.sp)
         }
     }
 }

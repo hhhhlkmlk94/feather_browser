@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Feather 浏览器</string>
+    <string name="app_name_full">Feather 浏览器</string>
+    <string name="app_name_private">Feather 隐私模式</string>
+    <string name="search_or_enter_url">搜索或输入网址</string>
+    <string name="search_or_type_url">搜索或输入网址</string>
+    <string name="new_tab">新标签页</string>
+    <string name="new_private_tab">新建无痕标签页</string>
+    <string name="private_tab_short">无痕标签</string>
+    <string name="leave_private">退出无痕</string>
+    <string name="close_tab">关闭标签页</string>
+    <string name="bookmarks">书签</string>
+    <string name="history">历史记录</string>
+    <string name="downloads">下载内容</string>
+    <string name="settings">设置</string>
+    <string name="privacy_shield">隐私盾</string>
+    <string name="shield_short">隐私盾</string>
+    <string name="profiles">配置文件</string>
+    <string name="switch_profile">切换配置文件</string>
+    <string name="create_profile">创建配置文件</string>
+    <string name="find_in_page">页内查找</string>
+    <string name="desktop_site">桌面版网站</string>
+    <string name="mobile_site">移动版网站</string>
+
+    <!-- 常用操作与标签 -->
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_add">添加</string>
+    <string name="action_create">创建</string>
+    <string name="action_clear">清除</string>
+    <string name="action_close">关闭</string>
+    <string name="action_copy">复制</string>
+    <string name="action_share">分享</string>
+    <string name="action_done">完成</string>
+    <string name="action_retry">重试</string>
+    <string name="action_reset">重置</string>
+    <string name="action_search">搜索</string>
+    <string name="action_back">后退</string>
+    <string name="action_forward">前进</string>
+    <string name="action_home">主页</string>
+    <string name="action_menu">菜单</string>
+    <string name="action_go">前往</string>
+    <string name="action_allow">允许</string>
+    <string name="action_allow_once">仅允许本次</string>
+    <string name="action_block">拦截</string>
+    <string name="action_leave">离开</string>
+    <string name="back_to_browser">返回浏览器</string>
+
+    <!-- 配置文件与默认值 -->
+    <string name="default_profile_personal">个人</string>
+    <string name="personal_profile">个人配置</string>
+    <string name="active_profile">当前配置文件</string>
+    <string name="current_profile">当前配置文件</string>
+    <string name="private_mode">无痕模式</string>
+    <string name="mobile_bookmarks">移动设备书签</string>
+    <string name="folder_all">全部</string>
+    <string name="folder_reading_list">稍后阅读</string>
+    <string name="folder_work">工作</string>
+    <string name="folder_dev_docs">开发与文档</string>
+
+    <!-- 枚举显示名称与说明 -->
+    <string name="search_engine_google">Google</string>
+    <string name="search_engine_duckduckgo">DuckDuckGo</string>
+    <string name="search_engine_bing">必应 (Bing)</string>
+    <string name="search_engine_brave">Brave 搜索</string>
+
+    <string name="theme_mode_system">跟随系统</string>
+    <string name="theme_mode_light">浅色主题</string>
+    <string name="theme_mode_dark">深色主题</string>
+    <string name="theme_mode_amoled">AMOLED 纯黑</string>
+
+    <string name="new_tab_style_productivity">仪表盘</string>
+    <string name="new_tab_style_minimalist">极简禅意</string>
+
+    <string name="toolbar_pos_bottom">底部（单手人体工学）</string>
+    <string name="toolbar_pos_bottom_desc">方便单手拇指轻松操作</string>
+    <string name="toolbar_pos_top">顶部（经典布局）</string>
+    <string name="toolbar_pos_top_desc">传统的顶部地址栏布局</string>
+
+    <string name="reader_theme_light">清爽浅色</string>
+    <string name="reader_theme_sepia">暖色护眼纸</string>
+    <string name="reader_theme_nordic">北欧深灰</string>
+    <string name="reader_theme_amoled">OLED 纯黑</string>
+
+    <string name="download_provider_builtin">内置下载器</string>
+    <string name="download_provider_builtin_desc">使用系统标准下载管理器</string>
+    <string name="download_provider_external">外部下载器 / 每次询问</string>
+    <string name="download_provider_external_desc">调用 1DM、ADM、IDM 或系统应用选择器</string>
+
+    <string name="fp_default_name">原生移动端 (Android)</string>
+    <string name="fp_default_desc">标准 Android Chromium 移动浏览器身份</string>
+    <string name="fp_windows_name">Windows 11 桌面工作站 (Chrome)</string>
+    <string name="fp_windows_desc">运行 Google Chrome 的高配 Windows 11 桌面端</string>
+    <string name="fp_mac_name">macOS Sequoia (Chrome)</string>
+    <string name="fp_mac_desc">运行桌面版 Google Chrome 的 Apple Silicon Mac</string>
+    <string name="fp_samsung_name">三星 Galaxy S24 Ultra</string>
+    <string name="fp_samsung_desc">现代旗舰三星手机 Chrome 身份</string>
+    <string name="fp_linux_name">Linux 桌面工作站 (Chrome)</string>
+    <string name="fp_linux_desc">运行 Google Chrome 的纯净 Linux x86_64 桌面端</string>
+    <string name="fp_pixel_name">Google Pixel 9 Pro</string>
+    <string name="fp_pixel_desc">原生 Google Pixel Android 15 移动 Chrome 身份</string>
+
+    <!-- 地址栏与导航 -->
+    <string name="secure_https">HTTPS 安全连接</string>
+    <string name="insecure_http">HTTP 非安全连接</string>
+    <string name="shield_active">隐私盾已启用</string>
+    <string name="stop_loading">停止加载</string>
+    <string name="reload_page">重新加载页面</string>
+    <string name="reader_mode">阅读模式</string>
+    <string name="bookmarked">已收藏</string>
+    <string name="bookmark_this_page">收藏此页面</string>
+    <string name="search_suggestions_header">%1$s 搜索建议</string>
+    <string name="paste_and_go_prefix">粘贴并访问：</string>
+    <string name="paste_and_search_prefix">粘贴并搜索：</string>
+    <string name="bang_shortcut">快捷指令</string>
+    <string name="bang_open_provider">打开 %1$s</string>
+    <string name="bang_search_provider">在 %1$s 中搜索“%2$s”</string>
+    <string name="open_url">打开网址</string>
+    <string name="open_prefix">打开 </string>
+    <string name="search_prefix">搜索 </string>
+    <string name="insert_into_search_bar">填入搜索栏</string>
+    <string name="close_search">关闭搜索</string>
+
+    <!-- 菜单面板 -->
+    <string name="bookmark_short">书签</string>
+    <string name="saved_short">已收藏</string>
+    <string name="text_size">字体大小</string>
+    <string name="reopen_closed_tab">重新打开关闭的标签页</string>
+    <string name="share_page">分享页面</string>
+    <string name="qr_code_for_page">页面二维码</string>
+    <string name="print_save_pdf">打印 / 另存为 PDF</string>
+    <string name="save_page_offline">离线保存页面 (.mht)</string>
+    <string name="add_to_home_screen">添加到主屏幕</string>
+    <string name="clear_browsing_data">清除浏览数据</string>
+    <string name="exit_browser">退出浏览器</string>
+
+    <!-- 长按上下文菜单 -->
+    <string name="image_details">图片详情</string>
+    <string name="link_details">链接详情</string>
+    <string name="link_options">链接选项</string>
+    <string name="open_in_new_tab">在新标签页中打开</string>
+    <string name="open_in_background_tab">在后台标签页中打开</string>
+    <string name="open_in_new_private_tab">在无痕标签页中打开</string>
+    <string name="copy_link_address">复制链接地址</string>
+    <string name="copy_link_text">复制链接文本（“%1$s”）</string>
+    <string name="share_link">分享链接</string>
+    <string name="show_qr_for_link">显示链接二维码</string>
+    <string name="image_options">图片选项</string>
+    <string name="open_image_in_new_tab">在新标签页中打开图片</string>
+    <string name="download_image">下载图片</string>
+    <string name="copy_image_address">复制图片地址</string>
+    <string name="share_image_link">分享图片链接</string>
+    <string name="share_image">分享图片</string>
+
+    <!-- 书签页面 -->
+    <string name="bookmarks_profile_count">%1$s 配置（共 %2$d 条）</string>
+    <string name="import_bookmarks">导入书签</string>
+    <string name="export_bookmarks">导出书签</string>
+    <string name="search_bookmarks_hint">搜索书签或文件夹…</string>
+    <string name="no_bookmarks_yet">该配置文件暂无书签</string>
+    <string name="no_matching_bookmarks">没有匹配的书签</string>
+    <string name="edit_bookmark">编辑书签</string>
+    <string name="delete_bookmark">删除书签</string>
+    <string name="bookmark_title_label">标题</string>
+    <string name="bookmark_url_label">网址</string>
+    <string name="bookmark_folder_label">文件夹</string>
+    <string name="bookmarks_exported_success">已成功导出 %1$d 条书签</string>
+    <string name="bookmarks_export_failed">导出失败：%1$s</string>
+    <string name="selected_file_empty">所选文件为空</string>
+    <string name="bookmarks_import_failed">导入失败：%1$s</string>
+    <string name="bookmarks_imported_success">已成功导入 %1$d 条书签</string>
+
+    <!-- 历史记录页面 -->
+    <string name="browsing_history">浏览历史</string>
+    <string name="history_profile_count">%1$s 配置（共 %2$d 条访问）</string>
+    <string name="clear_all">全部清空</string>
+    <string name="search_history_hint">搜索历史记录…</string>
+    <string name="no_history_yet">该配置文件暂无浏览历史</string>
+    <string name="no_matching_history">没有匹配的历史记录</string>
+    <string name="delete_entry">删除记录</string>
+    <string name="clear_history_title">清空历史记录？</string>
+    <string name="clear_history_message">这将永久清除“%1$s”配置文件中的所有浏览历史记录。</string>
+
+    <!-- 下载管理页面 -->
+    <string name="downloads_count">已记录 %1$d 个文件</string>
+    <string name="no_downloads_yet">暂无下载文件</string>
+    <string name="download_status_downloading">正在下载…</string>
+    <string name="download_status_failed">下载失败</string>
+    <string name="delete_record">删除记录</string>
+
+    <!-- 页内查找 -->
+    <string name="find_in_page_hint">页内查找…</string>
+    <string name="clear_search_query">清除查找内容</string>
+    <string name="previous_match">上一个匹配项</string>
+    <string name="next_match">下一个匹配项</string>
+    <string name="close_find_in_page">关闭页内查找</string>
+
+    <!-- 新标签页 -->
+    <string name="feather_logo">Feather 图标</string>
+    <string name="tagline_private">独立隔离会话 • 不保存任何浏览记录</string>
+    <string name="tagline_minimal">纯净 • 轻巧 • 极速</string>
+    <string name="tagline_productivity">轻量极速 • 多配置隔离 • 零追踪</string>
+    <string name="quick_shortcuts">快捷方式</string>
+    <string name="add_shortcut">添加快捷方式</string>
+    <string name="saved_bookmarks">已保存的书签</string>
+    <string name="edit_quick_shortcut">编辑快捷方式</string>
+    <string name="add_quick_shortcut">添加快捷方式</string>
+    <string name="shortcut_title_label">标题 / 名称</string>
+    <string name="shortcut_url_label">网址（例如 google.com）</string>
+
+    <!-- 天气卡片 -->
+    <string name="weather_unavailable_offline">离线状态下无法获取天气</string>
+    <string name="weather_locating">正在定位所在区域…</string>
+    <string name="weather_fetching">正在通过 IP 获取天气预报</string>
+    <string name="weather_location">位置</string>
+    <string name="weather_refresh">刷新天气</string>
+    <string name="weather_feels_like">体感 %1$s</string>
+    <string name="weather_humidity">湿度 %1$d%%</string>
+    <string name="weather_wind">风速 %1$d km/h</string>
+    <string name="weather_cached">已缓存</string>
+    <string name="weather_showing_cached">显示缓存的天气预报</string>
+    <string name="weather_unavailable">天气信息暂不可用</string>
+    <string name="weather_err_ip_location">无法通过 IP 获取大致位置</string>
+    <string name="weather_err_unavailable">天气预报暂不可用</string>
+    <string name="weather_err_failed">获取天气失败</string>
+    <string name="weather_local_area">本地</string>
+    <string name="weather_cond_clear">晴</string>
+    <string name="weather_cond_clear_sky">晴朗</string>
+    <string name="weather_cond_mainly_clear">大部晴朗</string>
+    <string name="weather_cond_partly_cloudy">多云</string>
+    <string name="weather_cond_overcast">阴天</string>
+    <string name="weather_cond_foggy">有雾</string>
+    <string name="weather_cond_drizzle">毛毛雨</string>
+    <string name="weather_cond_freezing_drizzle">冻毛毛雨</string>
+    <string name="weather_cond_rain">雨</string>
+    <string name="weather_cond_heavy_rain">大雨</string>
+    <string name="weather_cond_freezing_rain">冻雨</string>
+    <string name="weather_cond_snow_fall">降雪</string>
+    <string name="weather_cond_snow_grains">米雪</string>
+    <string name="weather_cond_rain_showers">阵雨</string>
+    <string name="weather_cond_snow_showers">阵雪</string>
+    <string name="weather_cond_thunderstorm">雷暴</string>
+    <string name="weather_cond_thunderstorm_hail">雷暴伴冰雹</string>
+    <string name="weather_cond_fair">晴间多云</string>
+
+    <!-- 隐私盾弹窗 -->
+    <string name="protections_active">防护已开启</string>
+    <string name="protections_paused">防护已暂停</string>
+    <string name="block_trackers_on_site">在此网站拦截追踪器与广告</string>
+    <string name="disabled_for_compatibility">已为兼容性停用</string>
+    <string name="requests_blocked_on_page">本页已拦截 %1$d 个请求</string>
+    <string name="blocked_on_page">本页已拦截</string>
+    <string name="total_blocked_all_time">累计总拦截</string>
+    <string name="stat_trackers">追踪器</string>
+    <string name="stat_ads_promos">广告与推广</string>
+    <string name="stat_data_saved">节省流量</string>
+    <string name="global_blocker_title">全局广告与追踪器拦截</string>
+    <string name="global_blocker_desc">在本地拦截广告联盟、分析信标与追踪脚本</string>
+    <string name="url_sanitizer_title">网址追踪参数净化</string>
+    <string name="url_sanitizer_stripped_count">本次会话已清理 %1$d 个追踪参数</string>
+    <string name="url_sanitizer_desc">在加载前自动移除 utm_*、fbclid、gclid 等点击追踪参数</string>
+    <string name="cookie_decliner_title">Cookie 横幅自动拒绝</string>
+    <string name="cookie_decliner_desc">自动拒绝 GDPR / Cookie 同意弹窗并恢复页面滚动</string>
+    <string name="reset_all_time_stats">重置累计统计</string>
+
+    <!-- 配置文件管理 -->
+    <string name="profiles_title">浏览器配置文件与身份</string>
+    <string name="profiles_subtitle_isolated">独立隔离 Cookie、网站存储与设备指纹</string>
+    <string name="profiles_subtitle_shared">独立历史与书签；此设备的 WebView Cookie 为共享状态</string>
+    <string name="profile_new">新建</string>
+    <string name="webview_isolation_warning">当前 WebView 版本不支持独立配置文件隔离。请更新 Android System WebView，以按配置文件隔离 Cookie 与网站存储。</string>
+    <string name="protected_by_device_lock">已受设备锁保护</string>
+    <string name="profile_active_badge">当前使用</string>
+    <string name="profile_tag_proxy"> · 代理</string>
+    <string name="profile_tag_webrtc"> · WebRTC 防护</string>
+    <string name="profile_tag_adblock_off"> · 广告拦截关闭</string>
+    <string name="edit_profile_fingerprint_desc">编辑配置文件、指纹与隐私设置</string>
+    <string name="delete_profile">删除配置文件</string>
+    <string name="profiles_footer_hint">点击指纹图标可编辑配置名称、设备身份、默认隐私策略、自定义 User-Agent 或清除其 Cookie。</string>
+    <string name="delete_profile_title">删除配置文件？</string>
+    <string name="delete_profile_msg_isolated">删除“%1$s”将永久清除其标签页、历史记录、书签、下载记录以及独立隔离的 Cookie 与网站存储。</string>
+    <string name="delete_profile_msg_shared">删除“%1$s”将永久清除其标签页、历史记录、书签和下载记录。当前 WebView 版本会在配置间共享 Cookie。</string>
+    <string name="delete_data_and_profile">删除数据并移除配置</string>
+    <string name="edit_profile_title">编辑配置文件</string>
+    <string name="profile_name_label">配置名称</string>
+    <string name="custom_ua_label">自定义 User-Agent（可选）</string>
+    <string name="custom_ua_hint">留空则使用下方指纹预设</string>
+    <string name="custom_ua_support">仅当网站需要特定浏览器身份时修改。留空将使用所选指纹预设。</string>
+    <string name="privacy_defaults_title">隐私默认设置</string>
+    <string name="privacy_defaults_desc">应用于此配置的标签页，也可随时在设置中修改。</string>
+    <string name="ad_blocking_title">广告拦截</string>
+    <string name="ad_blocking_desc">在此配置文件中拦截广告与追踪器</string>
+    <string name="block_3p_cookies_title">拦截第三方 Cookie</string>
+    <string name="block_3p_cookies_desc">阻止跨站 Cookie 追踪</string>
+    <string name="bg_playback_title">后台播放</string>
+    <string name="bg_playback_desc">切换或隐藏标签页时保持音视频继续播放</string>
+    <string name="webrtc_shield_title">WebRTC IP 泄漏防护</string>
+    <string name="webrtc_shield_desc">拦截 WebRTC 连接中的 STUN 本地/公网 IP 探测</string>
+    <string name="lock_profile_title">使用设备 PIN / 生物识别锁定配置</string>
+    <string name="lock_profile_desc_secure">打开此配置文件前需要通过 Android 锁屏凭据验证</string>
+    <string name="lock_profile_desc_unsecure">请先在系统设置中设置锁屏密码或指纹以启用此功能</string>
+    <string name="per_profile_proxy_label">单配置代理（可选）</string>
+    <string name="per_profile_proxy_hint">socks5://127.0.0.1:9050 或 http://host:8080</string>
+    <string name="proxy_err_invalid">请输入有效代理（如 socks5://127.0.0.1:9050 或 http://10.0.0.2:8080）</string>
+    <string name="proxy_err_unsupported">注意：当前系统 WebView 版本不支持单配置代理覆写</string>
+    <string name="proxy_support_desc">通过 SOCKS5（如 Orbot/Tor）或 HTTP 代理路由此配置的流量与 DNS。留空则直连。</string>
+    <string name="proxy_chip_orbot">Orbot / Tor (9050)</string>
+    <string name="proxy_chip_direct">直连</string>
+    <string name="isolated_hardware_seed">独立硬件指纹种子</string>
+    <string name="hardware_seed_id">Canvas/WebGL/Audio 标识：#%1$s</string>
+    <string name="action_rotate">轮换</string>
+    <string name="fingerprint_identity_title">浏览器指纹与身份</string>
+    <string name="fingerprint_identity_desc">选择此配置文件向网站呈现的设备身份。</string>
+    <string name="cookie_isolation_warning">Cookie 隔离需要较新的 Android System WebView。在当前版本上清除 Cookie 会影响共享存储。</string>
+    <string name="clear_profile_cookies_btn">清除此配置的 Cookie 与网站数据</string>
+    <string name="save_profile">保存配置</string>
+    <string name="clear_site_data_title">清除网站数据？</string>
+    <string name="clear_site_data_msg">这将清除“%1$s”的 Cookie 和网站存储数据，不会删除历史记录、书签和下载记录。</string>
+    <string name="clear_data_btn">清除数据</string>
+    <string name="create_new_profile_title">新建配置文件</string>
+    <string name="profile_name_hint">例如：开发、旅行、网银</string>
+    <string name="profile_icon_label">配置图标</string>
+    <string name="profile_color_label">主题色</string>
+    <string name="profile_fingerprint_label">浏览器指纹与身份</string>
+    <string name="unlock_profile_title">解锁“%1$s”</string>
+    <string name="unlock_profile_desc">请使用设备 PIN 码、图案或生物识别进行身份验证以打开此隔离配置。</string>
+
+    <!-- 二维码分享弹窗 -->
+    <string name="qr_share_title">通过二维码分享</string>
+    <string name="qr_code_for_url">%1$s 的二维码</string>
+    <string name="qr_scan_hint">使用其他手机相机扫码即可立即打开</string>
+    <string name="qr_too_long_error">该网址过长，无法编码为紧凑的离线二维码。请改用“分享”或“复制链接”。</string>
+    <string name="link_copied_clipboard">链接已复制到剪贴板</string>
+
+    <!-- 阅读模式 -->
+    <string name="tts_unavailable">语音朗读引擎正在初始化或不可用</string>
+    <string name="tts_error">无法在此设备上朗读文本</string>
+    <string name="exit_reader_mode">退出阅读模式</string>
+    <string name="reader_mode_caps">阅读模式</string>
+    <string name="reader_article">正文</string>
+    <string name="stop_read_aloud">停止朗读</string>
+    <string name="listen_to_article">朗读文章</string>
+    <string name="typography_appearance">排版与外观</string>
+    <string name="article_text_label">文章正文</string>
+    <string name="article_copied">文章已复制到剪贴板</string>
+    <string name="copy_text">复制正文</string>
+    <string name="font_serif">衬线体</string>
+    <string name="font_sans">无衬线</string>
+    <string name="reader_meta_info">⏱️ 预计阅读 %1$d 分钟（共 %2$d 词）</string>
+    <string name="reader_fallback_content">无法提取当前页面的格式化文章内容。该页面可能不包含长篇正文，或属于交互式 Web 应用。</string>
+
+    <!-- 设置页面 -->
+    <string name="section_appearance">外观与主题</string>
+    <string name="theme_mode_title">主题模式</string>
+    <string name="theme_mode_desc">在浅色、深色或 AMOLED 纯黑主题间切换</string>
+    <string name="material_you_title">Material You 动态取色</string>
+    <string name="material_you_desc">从系统壁纸自动提取主题强调色</string>
+    <string name="toolbar_position_title">工具栏位置</string>
+    <string name="toolbar_position_desc">选择紧凑的底部悬浮命令栏或经典顶部地址栏</string>
+    <string name="default_text_zoom_title">网页默认字体缩放</string>
+    <string name="default_text_zoom_desc">统一调整网页文字缩放比例（当前 %1$d%%）</string>
+
+    <string name="section_new_tab">新标签页</string>
+    <string name="layout_style_title">布局样式</string>
+    <string name="layout_style_desc">自定义主页的视觉风格与信息密度</string>
+    <string name="weather_widget_title">本地天气小组件</string>
+    <string name="weather_widget_desc">在主页显示实时天气（支持仪表盘与极简模式，无需位置权限）</string>
+    <string name="temp_unit_title">温度单位</string>
+    <string name="temp_unit_fahrenheit">当前使用华氏度 (°F)</string>
+    <string name="temp_unit_celsius">当前使用摄氏度 (°C)</string>
+
+    <string name="section_search_general">搜索与常规</string>
+    <string name="default_search_engine">默认搜索引擎</string>
+
+    <string name="section_media">媒体与后台播放</string>
+    <string name="bg_play_setting_title">后台播放（YouTube 与媒体）</string>
+    <string name="bg_play_setting_desc">切换标签页或将浏览器切入后台时保持音视频继续播放</string>
+
+    <string name="section_downloads">下载与外部工具</string>
+    <string name="download_provider_title">下载方式</string>
+    <string name="download_provider_desc">选择使用内置下载管理器，或调用外部下载工具（1DM、ADM、IDM、Aria2 等）</string>
+
+    <string name="section_privacy">隐私与安全</string>
+    <string name="ad_blocker_setting_title">广告与追踪器拦截器</string>
+    <string name="ad_blocker_setting_desc">原生规则引擎在本地拦截广告、追踪信标和遥测请求</string>
+    <string name="block_cookies_setting_title">拦截第三方 Cookie</string>
+    <string name="block_cookies_setting_desc">防止跨站追踪与用户画像分析</string>
+    <string name="strip_params_setting_title">移除链接追踪参数</string>
+    <string name="strip_params_setting_desc">自动移除网址中的 utm_*、fbclid、gclid、msclkid 及推广追踪参数</string>
+    <string name="gpc_dnt_setting_title">全局隐私控制 (GPC) 与 DNT</string>
+    <string name="gpc_dnt_setting_desc">发送 navigator.globalPrivacyControl 与请勿追踪请求头</string>
+    <string name="cookie_popups_setting_title">自动隐藏 Cookie 弹窗</string>
+    <string name="cookie_popups_setting_desc">自动拒绝非必要 Cookie 横幅（OneTrust、Cookiebot、Didomi 等）并隐藏遮罩</string>
+    <string name="https_enforcement_title">HTTPS 安全策略</string>
+    <string name="https_mode_prefer">优先 HTTPS</string>
+    <string name="https_mode_only">仅限 HTTPS</string>
+    <string name="https_mode_standard">标准</string>
+    <string name="clear_data_cache_btn">清除浏览数据与缓存</string>
+
+    <string name="section_about">关于与内核</string>
+    <string name="about_version_summary">版本 %1$s • Jetpack Compose M3 • 多配置隔离与广告拦截</string>
+    <string name="engine_info_label">内核信息：</string>
+    <string name="webview_pkg_format">%1$s (%2$s)</string>
+    <string name="webview_pkg_default">Android System WebView</string>
+    <string name="webview_ver_standard">标准</string>
+    <string name="about_dev_source">关于开发者与源代码</string>
+    <string name="about_github_repo">GitHub 仓库：aanneion/feather_browser</string>
+    <string name="open_github_repo">打开 GitHub 仓库</string>
+
+    <!-- 清除浏览数据弹窗 -->
+    <string name="clear_data_dialog_title">清除浏览数据</string>
+    <string name="clear_data_profile_scope">清除范围：</string>
+    <string name="clear_data_all_profiles">所有配置文件</string>
+    <string name="clear_data_categories_prompt">选择要清除的数据类型：</string>
+    <string name="clear_cat_history">浏览历史</string>
+    <string name="clear_cat_cookies">Cookie 与网站存储</string>
+    <string name="clear_cat_cache">缓存图片与文件</string>
+    <string name="clear_cat_downloads">下载记录与离线网页</string>
+    <string name="clear_data_confirm">立即清除</string>
+    <string name="scope_active_profile">当前配置文件</string>
+    <string name="scope_all_profiles">所有配置文件</string>
+    <string name="cleared_data_toast">已清除%1$s的所选数据</string>
+
+    <!-- 标签页管理 -->
+    <string name="tabs_private_count">无痕 (%1$d)</string>
+    <string name="tabs_profile_count">%1$s (%2$d)</string>
+    <string name="filter_open_tabs">筛选已打开的标签页</string>
+    <string name="toggle_private_mode">切换无痕模式</string>
+    <string name="close_all">全部关闭</string>
+    <string name="filter_tabs_hint">筛选 %1$d 个标签页…</string>
+    <string name="clear_filter">清除筛选</string>
+    <string name="no_open_tabs">暂无打开的标签页</string>
+    <string name="no_matching_tabs">未找到匹配“%1$s”的标签页</string>
+    <string name="close_tab_manager">关闭标签页管理</string>
+    <string name="return_to_webpage">返回网页</string>
+    <string name="open_new_tab">打开新标签页</string>
+    <string name="close_all_tabs_title">关闭所有标签页？</string>
+    <string name="close_all_tabs_msg">确定要关闭当前所有已打开的标签页吗？</string>
+    <string name="playing_media">正在播放媒体</string>
+
+    <!-- WebView、权限与错误页 -->
+    <string name="select_file">选择文件</string>
+    <string name="print_unavailable">当前设备不支持打印服务</string>
+    <string name="print_failed">无法打印页面：%1$s</string>
+    <string name="https_only_blocked_link">“仅限 HTTPS”模式已拦截此非安全链接</string>
+    <string name="https_only_blocked_address">“仅限 HTTPS”模式已拦截此非安全地址</string>
+    <string name="this_site">此网站</string>
+    <string name="this_website">该网站</string>
+    <string name="perm_camera">相机</string>
+    <string name="perm_microphone">麦克风</string>
+    <string name="perm_drm">受保护媒体 (DRM)</string>
+    <string name="site_permission_title">网站权限请求 (%1$s)</string>
+    <string name="site_permission_msg">%1$s 请求访问：%2$s</string>
+    <string name="location_access_title">位置访问请求 (%1$s)</string>
+    <string name="location_access_msg">%1$s 请求在本次会话中获取您的设备位置信息。</string>
+    <string name="leave_site_title">离开此网站？</string>
+    <string name="leave_site_msg">您所做的更改可能尚未保存。</string>
+
+    <!-- 错误页 HTML -->
+    <string name="html_lang">zh-CN</string>
+    <string name="err_title_dns">无法访问此网站</string>
+    <string name="err_title_refused">无法建立连接</string>
+    <string name="err_title_timeout">连接超时</string>
+    <string name="err_title_ssl">安全连接失败</string>
+    <string name="err_title_default">无法打开网页</string>
+    <string name="err_desc_dns">请检查 &lt;strong&gt;%1$s&lt;/strong&gt; 的拼写是否正确，或使用搜索引擎进行搜索。</string>
+    <string name="err_desc_refused">服务器 &lt;strong&gt;%1$s&lt;/strong&gt; 拒绝了连接，或当前处于离线状态。</string>
+    <string name="err_desc_timeout">服务器响应时间过长。您的网络连接可能较慢或已中断。</string>
+    <string name="err_desc_ssl">无法验证 &lt;strong&gt;%1$s&lt;/strong&gt; 提供的安全证书。</string>
+    <string name="err_desc_default">尝试加载 &lt;strong&gt;%1$s&lt;/strong&gt; 时发生错误（%2$s）。</string>
+    <string name="err_code_label">错误代码：%1$s</string>
+    <string name="err_btn_retry">重试</string>
+    <string name="err_btn_search">搜索此网址</string>
+    <string name="err_btn_home">返回主页</string>
+
+    <!-- 提示与媒体通知 -->
+    <string name="toast_cookies_cleared">已清除 Cookie 和网站数据</string>
+    <string name="toast_fingerprint_rotated">已生成新的硬件指纹身份</string>
+    <string name="toast_auth_required">打开已锁定的配置文件需要身份验证</string>
+    <string name="toast_bookmark_removed">已移除书签</string>
+    <string name="toast_bookmark_added">已添加书签</string>
+    <string name="toast_bookmark_updated">书签已更新</string>
+    <string name="toast_saved_offline">已离线保存页面 (%1$s) — 可在下载内容中点击打开</string>
+    <string name="toast_offline_failed">无法离线保存此页面</string>
+    <string name="share_page_chooser">分享页面</string>
+    <string name="toast_share_failed">无法分享链接</string>
+    <string name="default_website_label">网页</string>
+    <string name="toast_shortcuts_disabled">当前桌面启动器已禁用主屏幕快捷方式</string>
+    <string name="toast_shortcuts_unsupported">当前桌面启动器不支持固定快捷方式</string>
+    <string name="toast_shortcut_failed">无法添加快捷方式：%1$s</string>
+    <string name="toast_history_cleared">历史记录已清空</string>
+    <string name="toast_download_unavailable">此下载文件已不可用</string>
+    <string name="toast_download_in_progress">文件仍在下载中</string>
+    <string name="toast_download_failed_item">此下载已失败</string>
+    <string name="toast_offline_file_deleted">离线页面文件已被删除</string>
+    <string name="toast_cannot_open_file">无法打开文件：%1$s</string>
+    <string name="download_with_chooser">选择下载方式…</string>
+    <string name="toast_opening_downloader">正在为 %1$s 打开下载器…</string>
+    <string name="download_desc_downloading">正在下载 %1$s</string>
+    <string name="toast_downloading_file">正在下载 %1$s…</string>
+    <string name="toast_download_failed">下载失败：%1$s</string>
+    <string name="toast_opened_background_tab">已在后台标签页打开</string>
+    <string name="toast_link_copied">链接地址已复制</string>
+    <string name="toast_link_text_copied">链接文本已复制</string>
+    <string name="toast_image_copied">图片地址已复制</string>
+
+    <!-- 媒体播放服务与通知 -->
+    <string name="media_channel_name">媒体播放</string>
+    <string name="media_channel_desc">后台音频与媒体播放控制</string>
+    <string name="media_playback_fallback">媒体播放</string>
+    <string name="media_playing_fallback">正在播放媒体</string>
+    <string name="media_playing_audio">正在播放音频</string>
+    <string name="media_youtube_video">YouTube 视频</string>
+    <string name="media_action_play">播放</string>
+    <string name="media_action_pause">暂停</string>
+    <string name="media_action_previous">上一首</string>
+    <string name="media_action_next">下一首</string>
+</resources>

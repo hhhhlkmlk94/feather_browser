@@ -25,11 +25,13 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 
 @Composable
 fun QrCodeDialog(
@@ -55,7 +57,7 @@ fun QrCodeDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Share via QR Code",
+                    text = stringResource(R.string.qr_share_title),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -109,14 +111,14 @@ fun QrCodeDialog(
                     ) {
                         Image(
                             bitmap = qrBitmap.asImageBitmap(),
-                            contentDescription = "QR Code for $url",
+                            contentDescription = stringResource(R.string.qr_code_for_url, url),
                             filterQuality = FilterQuality.None,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Scan with another phone's camera to open instantly",
+                        text = stringResource(R.string.qr_scan_hint),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -128,7 +130,7 @@ fun QrCodeDialog(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "This URL is too long to encode into a compact offline QR code. Use Share or Copy Link instead.",
+                            text = stringResource(R.string.qr_too_long_error),
                             fontSize = 12.5.sp,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             textAlign = TextAlign.Center,
@@ -147,7 +149,7 @@ fun QrCodeDialog(
                         onClick = {
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                             clipboard?.setPrimaryClip(ClipData.newPlainText("URL", url))
-                            Toast.makeText(context, "Link copied to clipboard", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.link_copied_clipboard), Toast.LENGTH_SHORT).show()
                         },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
@@ -160,7 +162,7 @@ fun QrCodeDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Copy", fontSize = 13.sp)
+                        Text(stringResource(R.string.action_copy), fontSize = 13.sp)
                     }
 
                     FilledTonalButton(
@@ -171,7 +173,7 @@ fun QrCodeDialog(
                                 putExtra(Intent.EXTRA_TEXT, url)
                             }
                             context.startActivity(
-                                Intent.createChooser(shareIntent, "Share link").apply {
+                                Intent.createChooser(shareIntent, context.getString(R.string.share_link)).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                             )
@@ -187,14 +189,14 @@ fun QrCodeDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share", fontSize = 13.sp)
+                        Text(stringResource(R.string.action_share), fontSize = 13.sp)
                     }
                 }
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Done", fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.action_done), fontWeight = FontWeight.SemiBold)
             }
         }
     )

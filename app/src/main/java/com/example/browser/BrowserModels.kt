@@ -1,30 +1,57 @@
 package com.example.browser
 
 import android.net.Uri
+import androidx.annotation.StringRes
+import com.example.R
 import java.net.URLEncoder
 
-enum class SearchEngine(val displayName: String, val searchUrl: String) {
-    GOOGLE("Google", "https://www.google.com/search?q="),
-    DUCKDUCKGO("DuckDuckGo", "https://duckduckgo.com/?q="),
-    BING("Bing", "https://www.bing.com/search?q="),
-    BRAVE("Brave Search", "https://search.brave.com/search?q=")
+enum class SearchEngine(
+    val displayName: String,
+    val searchUrl: String,
+    @param:StringRes val displayNameRes: Int
+) {
+    GOOGLE("Google", "https://www.google.com/search?q=", R.string.search_engine_google),
+    DUCKDUCKGO("DuckDuckGo", "https://duckduckgo.com/?q=", R.string.search_engine_duckduckgo),
+    BING("Bing", "https://www.bing.com/search?q=", R.string.search_engine_bing),
+    BRAVE("Brave Search", "https://search.brave.com/search?q=", R.string.search_engine_brave)
 }
 
-enum class AppThemeMode(val displayName: String) {
-    SYSTEM("System Default"),
-    LIGHT("Light"),
-    DARK("Dark"),
-    AMOLED("AMOLED Black")
+enum class AppThemeMode(
+    val displayName: String,
+    @param:StringRes val displayNameRes: Int
+) {
+    SYSTEM("System Default", R.string.theme_mode_system),
+    LIGHT("Light", R.string.theme_mode_light),
+    DARK("Dark", R.string.theme_mode_dark),
+    AMOLED("AMOLED Black", R.string.theme_mode_amoled)
 }
 
-enum class NewTabStyle(val displayName: String) {
-    PRODUCTIVITY("Dashboard"),
-    MINIMALIST("Zen Minimal")
+enum class NewTabStyle(
+    val displayName: String,
+    @param:StringRes val displayNameRes: Int
+) {
+    PRODUCTIVITY("Dashboard", R.string.new_tab_style_productivity),
+    MINIMALIST("Zen Minimal", R.string.new_tab_style_minimalist)
 }
 
-enum class ToolbarPosition(val displayName: String, val description: String) {
-    BOTTOM("Bottom (Ergonomic)", "Easy one-handed thumb reachability"),
-    TOP("Top (Classic)", "Traditional address bar layout at the top")
+enum class ToolbarPosition(
+    val displayName: String,
+    val description: String,
+    @param:StringRes val displayNameRes: Int,
+    @param:StringRes val descriptionRes: Int
+) {
+    BOTTOM(
+        "Bottom (Ergonomic)",
+        "Easy one-handed thumb reachability",
+        R.string.toolbar_pos_bottom,
+        R.string.toolbar_pos_bottom_desc
+    ),
+    TOP(
+        "Top (Classic)",
+        "Traditional address bar layout at the top",
+        R.string.toolbar_pos_top,
+        R.string.toolbar_pos_top_desc
+    )
 }
 
 data class ReaderArticle(
@@ -36,16 +63,36 @@ data class ReaderArticle(
     val readingTimeMinutes: Int = 1
 )
 
-enum class ReaderTheme(val displayName: String, val bgHex: String, val textHex: String) {
-    LIGHT("Crisp Light", "#FFFFFF", "#0F172A"),
-    SEPIA("Warm Paper", "#FBF0D9", "#2C221E"),
-    NORDIC("Nordic Slate", "#1E293B", "#F8FAFC"),
-    AMOLED("OLED Black", "#000000", "#E4E4E7")
+enum class ReaderTheme(
+    val displayName: String,
+    val bgHex: String,
+    val textHex: String,
+    @param:StringRes val displayNameRes: Int
+) {
+    LIGHT("Crisp Light", "#FFFFFF", "#0F172A", R.string.reader_theme_light),
+    SEPIA("Warm Paper", "#FBF0D9", "#2C221E", R.string.reader_theme_sepia),
+    NORDIC("Nordic Slate", "#1E293B", "#F8FAFC", R.string.reader_theme_nordic),
+    AMOLED("OLED Black", "#000000", "#E4E4E7", R.string.reader_theme_amoled)
 }
 
-enum class DownloadProvider(val displayName: String, val description: String) {
-    BUILT_IN("Built-in Manager", "Standard system download manager"),
-    EXTERNAL_APP("External / Ask Every Time", "Open 1DM, ADM, IDM, or system app chooser")
+enum class DownloadProvider(
+    val displayName: String,
+    val description: String,
+    @param:StringRes val displayNameRes: Int,
+    @param:StringRes val descriptionRes: Int
+) {
+    BUILT_IN(
+        "Built-in Manager",
+        "Standard system download manager",
+        R.string.download_provider_builtin,
+        R.string.download_provider_builtin_desc
+    ),
+    EXTERNAL_APP(
+        "External / Ask Every Time",
+        "Open 1DM, ADM, IDM, or system app chooser",
+        R.string.download_provider_external,
+        R.string.download_provider_external_desc
+    )
 }
 
 data class QuickShortcutItem(

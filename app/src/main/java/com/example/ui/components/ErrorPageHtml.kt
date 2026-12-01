@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import android.content.Context
+import com.example.R
 import java.net.URLEncoder
 
 object ErrorPageHtml {
@@ -13,7 +15,8 @@ object ErrorPageHtml {
         errorCode: Int,
         description: String,
         isDarkTheme: Boolean = true,
-        searchQueryUrl: String = ""
+        searchQueryUrl: String = "",
+        context: Context? = null
     ): String {
         val domain = try {
             val uri = android.net.Uri.parse(failingUrl)
@@ -32,21 +35,42 @@ object ErrorPageHtml {
         val safeDescription = escapeHtml(description.ifBlank { "ERR_CONNECTION_FAILED" })
         val safeRetryUrl = escapeHtml(escapeJavaScriptString(failingUrl))
 
+        val htmlLang = context?.getString(R.string.html_lang) ?: "en"
+
         val humanTitle = when {
-            errorCode == -2 || description.contains("ERR_NAME_NOT_RESOLVED", ignoreCase = true) || description.contains("NAME_NOT_RESOLVED", ignoreCase = true) -> "This site can’t be reached"
-            errorCode == -6 || description.contains("ERR_CONNECTION_REFUSED", ignoreCase = true) -> "Unable to connect"
-            errorCode == -8 || description.contains("ERR_TIMED_OUT", ignoreCase = true) -> "Connection timed out"
-            errorCode == -11 || description.contains("ERR_SSL", ignoreCase = true) -> "Secure Connection Failed"
-            else -> "Website not reachable"
+            errorCode == -2 || description.contains("ERR_NAME_NOT_RESOLVED", ignoreCase = true) || description.contains("NAME_NOT_RESOLVED", ignoreCase = true) ->
+                context?.getString(R.string.err_title_dns) ?: "This site can’t be reached"
+            errorCode == -6 || description.contains("ERR_CONNECTION_REFUSED", ignoreCase = true) ->
+                context?.getString(R.string.err_title_refused) ?: "Unable to connect"
+            errorCode == -8 || description.contains("ERR_TIMED_OUT", ignoreCase = true) ->
+                context?.getString(R.string.err_title_timeout) ?: "Connection timed out"
+            errorCode == -11 || description.contains("ERR_SSL", ignoreCase = true) ->
+                context?.getString(R.string.err_title_ssl) ?: "Secure Connection Failed"
+            else -> context?.getString(R.string.err_title_default) ?: "Website not reachable"
         }
 
         val humanExplanation = when {
-            errorCode == -2 || description.contains("ERR_NAME_NOT_RESOLVED", ignoreCase = true) -> "Check if <strong>$safeDomain</strong> is spelled correctly, or search for it using your search engine."
-            errorCode == -6 -> "The server at <strong>$safeDomain</strong> refused the connection or is currently offline."
-            errorCode == -8 -> "The server took too long to respond. Your connection might be slow or interrupted."
-            errorCode == -11 -> "The security certificate presented by <strong>$safeDomain</strong> could not be verified."
-            else -> "An error occurred while attempting to load <strong>$safeDomain</strong> (${escapeHtml(description)})."
+            errorCode == -2 || description.contains("ERR_NAME_NOT_RESOLVED", ignoreCase = true) ->
+                context?.getString(R.string.err_desc_dns, safeDomain)
+                    ?: "Check if <strong>$safeDomain</strong> is spelled correctly, or search for it using your search engine."
+            errorCode == -6 ->
+                context?.getString(R.string.err_desc_refused, safeDomain)
+                    ?: "The server at <strong>$safeDomain</strong> refused the connection or is currently offline."
+            errorCode == -8 ->
+                context?.getString(R.string.err_desc_timeout)
+                    ?: "The server took too long to respond. Your connection might be slow or interrupted."
+            errorCode == -11 ->
+                context?.getString(R.string.err_desc_ssl, safeDomain)
+                    ?: "The security certificate presented by <strong>$safeDomain</strong> could not be verified."
+            else ->
+                context?.getString(R.string.err_desc_default, safeDomain, escapeHtml(description))
+                    ?: "An error occurred while attempting to load <strong>$safeDomain</strong> (${escapeHtml(description)})."
         }
+
+        val errCodeText = context?.getString(R.string.err_code_label, safeDescription) ?: "ERROR: $safeDescription"
+        val retryLabel = escapeHtml(context?.getString(R.string.err_btn_retry) ?: "Try Again")
+        val searchLabel = escapeHtml(context?.getString(R.string.err_btn_search) ?: "Search for this address")
+        val homeLabel = escapeHtml(context?.getString(R.string.err_btn_home) ?: "Go to Home Page")
 
         val encodedSearchQuery = try {
             URLEncoder.encode(failingUrl.removePrefix("https://").removePrefix("http://"), "UTF-8")
@@ -58,7 +82,7 @@ object ErrorPageHtml {
 
         return """
         <!DOCTYPE html>
-        <html lang="en">
+        <html lang="$htmlLang">
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -178,12 +202,12 @@ object ErrorPageHtml {
                 </div>
                 <h1>${escapeHtml(humanTitle)}</h1>
                 <p class="explanation">$humanExplanation</p>
-                <div class="error-code">ERROR: $safeDescription</div>
+                <div class="error-code">$errCodeText</div>
 
                 <div class="actions">
-                    <button class="btn btn-primary" onclick="window.location.href='${safeRetryUrl}';">Try Again</button>
-                    <a class="btn btn-search" href="$safeSearchLink">Search for this address</a>
-                    <button class="btn btn-secondary" onclick="location.href='about:blank';">Go to Home Page</button>
+                    <button class="btn btn-primary" onclick="window.location.href='${safeRetryUrl}';">$retryLabel</button>
+                    <a class="btn btn-search" href="$safeSearchLink">$searchLabel</a>
+                    <button class="btn btn-secondary" onclick="location.href='about:blank';">$homeLabel</button>
                 </div>
             </div>
         </body>

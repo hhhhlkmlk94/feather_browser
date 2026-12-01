@@ -15,9 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +78,7 @@ fun BrowserMenuSheet(
             ) {
                 QuickMenuActionButton(
                     icon = Icons.Default.Add,
-                    label = "New Tab",
+                    label = stringResource(R.string.new_tab),
                     onClick = {
                         onDismiss()
                         onNewTab()
@@ -84,7 +86,7 @@ fun BrowserMenuSheet(
                 )
                 QuickMenuActionButton(
                     icon = Icons.Default.VpnKey,
-                    label = if (isPrivateMode) "Leave Private" else "Private Tab",
+                    label = if (isPrivateMode) stringResource(R.string.leave_private) else stringResource(R.string.private_tab_short),
                     tint = if (isPrivateMode) Color(0xFF9333EA) else MaterialTheme.colorScheme.onSurface,
                     onClick = {
                         onDismiss()
@@ -94,7 +96,7 @@ fun BrowserMenuSheet(
                 if (hasActiveUrl) {
                     QuickMenuActionButton(
                         icon = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                        label = if (isBookmarked) "Saved" else "Bookmark",
+                        label = if (isBookmarked) stringResource(R.string.saved_short) else stringResource(R.string.bookmark_short),
                         tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurface,
                         onClick = {
                             onDismiss()
@@ -105,7 +107,7 @@ fun BrowserMenuSheet(
                 if (hasActiveUrl) {
                     QuickMenuActionButton(
                         icon = Icons.Default.DesktopWindows,
-                        label = if (isDesktopMode) "Mobile Site" else "Desktop Site",
+                        label = if (isDesktopMode) stringResource(R.string.mobile_site) else stringResource(R.string.desktop_site),
                         tint = if (isDesktopMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         onClick = {
                             onDismiss()
@@ -139,7 +141,7 @@ fun BrowserMenuSheet(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "Text Size",
+                                text = stringResource(R.string.text_size),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -198,7 +200,7 @@ fun BrowserMenuSheet(
             if (canReopenClosedTab && onReopenClosedTab != null) {
                 MenuItemRow(
                     icon = Icons.Default.Restore,
-                    title = "Reopen Closed Tab",
+                    title = stringResource(R.string.reopen_closed_tab),
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = {
                         onDismiss()
@@ -211,7 +213,7 @@ fun BrowserMenuSheet(
             // List Items
             MenuItemRow(
                 icon = Icons.Default.AccountCircle,
-                title = "Switch Profile",
+                title = stringResource(R.string.switch_profile),
                 onClick = {
                     onDismiss()
                     onOpenProfiles()
@@ -220,7 +222,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Shield,
-                title = "Privacy Shield",
+                title = stringResource(R.string.privacy_shield),
                 tint = MaterialTheme.colorScheme.primary,
                 onClick = {
                     onDismiss()
@@ -230,7 +232,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Bookmarks,
-                title = "Bookmarks",
+                title = stringResource(R.string.bookmarks),
                 onClick = {
                     onDismiss()
                     onOpenBookmarks()
@@ -239,7 +241,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.History,
-                title = "History",
+                title = stringResource(R.string.history),
                 onClick = {
                     onDismiss()
                     onOpenHistory()
@@ -248,7 +250,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Download,
-                title = "Downloads",
+                title = stringResource(R.string.downloads),
                 onClick = {
                     onDismiss()
                     onOpenDownloads()
@@ -264,7 +266,7 @@ fun BrowserMenuSheet(
                 if (onOpenReaderMode != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.ChromeReaderMode,
-                        title = "Reader Mode",
+                        title = stringResource(R.string.reader_mode),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
                             onDismiss()
@@ -275,7 +277,7 @@ fun BrowserMenuSheet(
 
                 MenuItemRow(
                     icon = Icons.Default.Search,
-                    title = "Find in Page",
+                    title = stringResource(R.string.find_in_page),
                     onClick = {
                         onDismiss()
                         onStartFindInPage()
@@ -285,7 +287,7 @@ fun BrowserMenuSheet(
                 if (onSharePage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.Share,
-                        title = "Share Page",
+                        title = stringResource(R.string.share_page),
                         onClick = {
                             onDismiss()
                             onSharePage()
@@ -297,7 +299,7 @@ fun BrowserMenuSheet(
                 if (onShowQrCode != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.QrCode2,
-                        title = "QR Code for Page",
+                        title = stringResource(R.string.qr_code_for_page),
                         onClick = {
                             onDismiss()
                             onShowQrCode()
@@ -309,7 +311,7 @@ fun BrowserMenuSheet(
                 if (onPrintPage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.Print,
-                        title = "Print / Save as PDF",
+                        title = stringResource(R.string.print_save_pdf),
                         onClick = {
                             onDismiss()
                             onPrintPage()
@@ -321,7 +323,7 @@ fun BrowserMenuSheet(
                 if (onSaveOfflinePage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.DownloadForOffline,
-                        title = "Save Page Offline (.mht)",
+                        title = stringResource(R.string.save_page_offline),
                         onClick = {
                             onDismiss()
                             onSaveOfflinePage()
@@ -333,7 +335,7 @@ fun BrowserMenuSheet(
                 if (onAddToHomeScreen != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.AddToHomeScreen,
-                        title = "Add to Home Screen",
+                        title = stringResource(R.string.add_to_home_screen),
                         onClick = {
                             onDismiss()
                             onAddToHomeScreen()
@@ -350,7 +352,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.DeleteOutline,
-                title = "Clear Browsing Data",
+                title = stringResource(R.string.clear_browsing_data),
                 onClick = {
                     onDismiss()
                     onOpenClearData()
@@ -359,7 +361,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Settings,
-                title = "Settings",
+                title = stringResource(R.string.settings),
                 onClick = {
                     onDismiss()
                     onOpenSettings()
@@ -373,7 +375,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.ExitToApp,
-                title = "Exit Browser",
+                title = stringResource(R.string.exit_browser),
                 tint = MaterialTheme.colorScheme.error,
                 onClick = {
                     onDismiss()

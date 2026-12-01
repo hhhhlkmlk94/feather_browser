@@ -27,10 +27,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.ReaderArticle
 import com.example.browser.ReaderTheme
 import java.util.Locale
@@ -124,7 +126,7 @@ fun ReaderModeSheet(
     fun startSpeaking() {
         val engine = ttsEngine
         if (!isTtsReady || engine == null) {
-            Toast.makeText(context, "Text-to-Speech engine is initializing or unavailable", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.tts_unavailable), Toast.LENGTH_SHORT).show()
             return
         }
         if (speechChunks.isEmpty()) return
@@ -139,7 +141,7 @@ fun ReaderModeSheet(
             isSpeaking = true
         } catch (e: Throwable) {
             isSpeaking = false
-            Toast.makeText(context, "Unable to read aloud on this device", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.tts_error), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -190,21 +192,21 @@ fun ReaderModeSheet(
                         IconButton(onClick = onDismiss, modifier = Modifier.testTag("reader_back_button")) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Exit Reader Mode",
+                                contentDescription = stringResource(R.string.exit_reader_mode),
                                 tint = textColor
                             )
                         }
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "READER MODE",
+                                text = stringResource(R.string.reader_mode_caps),
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 1.sp,
                                 color = mutedTextColor
                             )
                             Text(
-                                text = article?.domain?.ifBlank { "Article" } ?: "Article",
+                                text = article?.domain?.ifBlank { stringResource(R.string.reader_article) } ?: stringResource(R.string.reader_article),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = textColor,
@@ -251,7 +253,7 @@ fun ReaderModeSheet(
                         ) {
                             Icon(
                                 imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = if (isSpeaking) "Stop Read Aloud" else "Listen to Article",
+                                contentDescription = if (isSpeaking) stringResource(R.string.stop_read_aloud) else stringResource(R.string.listen_to_article),
                                 tint = if (isSpeaking) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
@@ -263,7 +265,7 @@ fun ReaderModeSheet(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FormatSize,
-                                contentDescription = "Typography & Appearance",
+                                contentDescription = stringResource(R.string.typography_appearance),
                                 tint = if (showAppearanceControls) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
@@ -272,15 +274,15 @@ fun ReaderModeSheet(
                         IconButton(
                             onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                val clip = ClipData.newPlainText("Article Text", "${article?.title}\n\n${article?.contentText}")
+                                val clip = ClipData.newPlainText(context.getString(R.string.article_text_label), "${article?.title}\n\n${article?.contentText}")
                                 clipboard?.setPrimaryClip(clip)
-                                Toast.makeText(context, "Article copied to clipboard", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.article_copied), Toast.LENGTH_SHORT).show()
                             },
                             modifier = Modifier.testTag("reader_copy_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ContentCopy,
-                                contentDescription = "Copy Text",
+                                contentDescription = stringResource(R.string.copy_text),
                                 tint = textColor
                             )
                         }
@@ -384,7 +386,7 @@ fun ReaderModeSheet(
                                             modifier = Modifier.clickable { onSerifChange(true) }
                                         ) {
                                             Text(
-                                                text = "Serif",
+                                                text = stringResource(R.string.font_serif),
                                                 fontFamily = FontFamily.Serif,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -398,7 +400,7 @@ fun ReaderModeSheet(
                                             modifier = Modifier.clickable { onSerifChange(false) }
                                         ) {
                                             Text(
-                                                text = "Sans",
+                                                text = stringResource(R.string.font_sans),
                                                 fontFamily = FontFamily.Default,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -464,7 +466,7 @@ fun ReaderModeSheet(
                         Text(text = "•", fontSize = 13.sp, color = mutedTextColor)
                     }
                     Text(
-                        text = "⏱️ ${article.readingTimeMinutes} min read (${article.wordCount} words)",
+                        text = stringResource(R.string.reader_meta_info, article.readingTimeMinutes, article.wordCount),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = mutedTextColor

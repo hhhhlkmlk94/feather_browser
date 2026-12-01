@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.example.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -84,8 +85,8 @@ object MediaSessionManager {
         artworkUrl: String = "",
         durationMs: Long = 0L
     ) {
-        val cleanTitle = title.trim().ifBlank { "Playing Audio" }
-        val cleanArtist = artist.trim().ifBlank { "Feather Browser" }
+        val cleanTitle = title.trim().ifBlank { context.getString(R.string.media_playing_audio) }
+        val cleanArtist = artist.trim().ifBlank { context.getString(R.string.app_name_full) }
         val current = _currentMetadata.value
         val isSameTrack = current?.tabId == tabId &&
             current.title == cleanTitle &&
@@ -159,9 +160,9 @@ object MediaSessionManager {
         if (isNewActive) {
             if (_currentMetadata.value == null) {
                 _currentMetadata.value = BrowserMediaMetadata(
-                    title = "YouTube Video",
+                    title = context.getString(R.string.media_youtube_video),
                     artist = "YouTube",
-                    album = "Feather Browser",
+                    album = context.getString(R.string.app_name_full),
                     artworkUrl = "",
                     tabId = tabId
                 )
@@ -308,9 +309,9 @@ object MediaSessionManager {
             }
         } else if (effectiveDuration > 0L) {
             _currentMetadata.value = BrowserMediaMetadata(
-                title = "YouTube Video",
+                title = context.getString(R.string.media_youtube_video),
                 artist = "YouTube",
-                album = "Feather Browser",
+                album = context.getString(R.string.app_name_full),
                 artworkUrl = "",
                 tabId = tabId,
                 durationMs = effectiveDuration

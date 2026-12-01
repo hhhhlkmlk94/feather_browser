@@ -1,5 +1,7 @@
 package com.example.weather
 
+import android.content.Context
+import com.example.R
 import com.example.privacy.ProfileProxyManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -9,7 +11,9 @@ import java.net.URL
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 
-class OpenMeteoWeatherProvider : WeatherProvider {
+class OpenMeteoWeatherProvider(
+    private val context: Context? = null
+) : WeatherProvider {
 
     override suspend fun getCurrentWeather(
         latitude: Double,
@@ -77,25 +81,28 @@ class OpenMeteoWeatherProvider : WeatherProvider {
         }
     }
 
+    private fun condText(resId: Int, fallback: String): String =
+        context?.getString(resId) ?: fallback
+
     private fun mapWmoCode(code: Int, isDay: Boolean): Pair<String, WeatherIcon> {
         return when (code) {
-            0 -> Pair("Clear Sky", if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
-            1 -> Pair("Mainly Clear", if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
-            2 -> Pair("Partly Cloudy", if (isDay) WeatherIcon.PARTLY_CLOUDY_DAY else WeatherIcon.PARTLY_CLOUDY_NIGHT)
-            3 -> Pair("Overcast", WeatherIcon.CLOUDY)
-            45, 48 -> Pair("Foggy", WeatherIcon.MIST_OR_FOG)
-            51, 53, 55 -> Pair("Drizzle", WeatherIcon.RAIN)
-            56, 57 -> Pair("Freezing Drizzle", WeatherIcon.SNOW)
-            61, 63 -> Pair("Rain", WeatherIcon.RAIN)
-            65 -> Pair("Heavy Rain", WeatherIcon.RAIN)
-            66, 67 -> Pair("Freezing Rain", WeatherIcon.SNOW)
-            71, 73, 75 -> Pair("Snow Fall", WeatherIcon.SNOW)
-            77 -> Pair("Snow Grains", WeatherIcon.SNOW)
-            80, 81, 82 -> Pair("Rain Showers", WeatherIcon.RAIN)
-            85, 86 -> Pair("Snow Showers", WeatherIcon.SNOW)
-            95 -> Pair("Thunderstorm", WeatherIcon.THUNDERSTORM)
-            96, 99 -> Pair("Thunderstorm & Hail", WeatherIcon.THUNDERSTORM)
-            else -> Pair("Fair", if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
+            0 -> Pair(condText(R.string.weather_cond_clear_sky, "Clear Sky"), if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
+            1 -> Pair(condText(R.string.weather_cond_mainly_clear, "Mainly Clear"), if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
+            2 -> Pair(condText(R.string.weather_cond_partly_cloudy, "Partly Cloudy"), if (isDay) WeatherIcon.PARTLY_CLOUDY_DAY else WeatherIcon.PARTLY_CLOUDY_NIGHT)
+            3 -> Pair(condText(R.string.weather_cond_overcast, "Overcast"), WeatherIcon.CLOUDY)
+            45, 48 -> Pair(condText(R.string.weather_cond_foggy, "Foggy"), WeatherIcon.MIST_OR_FOG)
+            51, 53, 55 -> Pair(condText(R.string.weather_cond_drizzle, "Drizzle"), WeatherIcon.RAIN)
+            56, 57 -> Pair(condText(R.string.weather_cond_freezing_drizzle, "Freezing Drizzle"), WeatherIcon.SNOW)
+            61, 63 -> Pair(condText(R.string.weather_cond_rain, "Rain"), WeatherIcon.RAIN)
+            65 -> Pair(condText(R.string.weather_cond_heavy_rain, "Heavy Rain"), WeatherIcon.RAIN)
+            66, 67 -> Pair(condText(R.string.weather_cond_freezing_rain, "Freezing Rain"), WeatherIcon.SNOW)
+            71, 73, 75 -> Pair(condText(R.string.weather_cond_snow_fall, "Snow Fall"), WeatherIcon.SNOW)
+            77 -> Pair(condText(R.string.weather_cond_snow_grains, "Snow Grains"), WeatherIcon.SNOW)
+            80, 81, 82 -> Pair(condText(R.string.weather_cond_rain_showers, "Rain Showers"), WeatherIcon.RAIN)
+            85, 86 -> Pair(condText(R.string.weather_cond_snow_showers, "Snow Showers"), WeatherIcon.SNOW)
+            95 -> Pair(condText(R.string.weather_cond_thunderstorm, "Thunderstorm"), WeatherIcon.THUNDERSTORM)
+            96, 99 -> Pair(condText(R.string.weather_cond_thunderstorm_hail, "Thunderstorm & Hail"), WeatherIcon.THUNDERSTORM)
+            else -> Pair(condText(R.string.weather_cond_fair, "Fair"), if (isDay) WeatherIcon.CLEAR_DAY else WeatherIcon.CLEAR_NIGHT)
         }
     }
 }

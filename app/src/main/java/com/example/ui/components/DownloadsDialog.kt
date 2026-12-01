@@ -16,10 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.DownloadItem
 import java.text.SimpleDateFormat
 import java.util.*
@@ -56,20 +58,20 @@ fun DownloadsScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = stringResource(R.string.back_to_browser),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Downloads",
+                                text = stringResource(R.string.downloads),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "${downloads.size} files recorded",
+                                text = stringResource(R.string.downloads_count, downloads.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -100,7 +102,7 @@ fun DownloadsScreen(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "No downloaded files yet",
+                        text = stringResource(R.string.no_downloads_yet),
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -179,8 +181,8 @@ fun DownloadsScreen(
                                     }
                                     Text(
                                         text = when (item.status) {
-                                            "DOWNLOADING" -> "Downloading…"
-                                            "FAILED" -> "Download failed"
+                                            "DOWNLOADING" -> stringResource(R.string.download_status_downloading)
+                                            "FAILED" -> stringResource(R.string.download_status_failed)
                                             else -> timeFormatter.format(Date(item.createdAt))
                                         },
                                         fontSize = 11.5.sp,
@@ -199,7 +201,7 @@ fun DownloadsScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete record",
+                                    contentDescription = stringResource(R.string.delete_record),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )

@@ -70,10 +70,10 @@ class MediaPlaybackService : Service() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "Media Playback",
+                    context.getString(R.string.media_channel_name),
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = "Background audio and media playback controls"
+                    description = context.getString(R.string.media_channel_desc)
                     setShowBadge(false)
                     lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                     setSound(null, null)
@@ -204,9 +204,11 @@ class MediaPlaybackService : Service() {
         }
         logNotificationState(this, "onCreate")
 
-        val title = metadata?.title?.ifBlank { "Media Playback" } ?: "Media Playback"
-        val artist = metadata?.artist?.ifBlank { "Feather Browser" } ?: "Feather Browser"
-        val album = metadata?.album?.ifBlank { "Feather Browser" } ?: "Feather Browser"
+        val fallbackTitle = getString(R.string.media_playback_fallback)
+        val fallbackAppName = getString(R.string.app_name_full)
+        val title = metadata?.title?.ifBlank { fallbackTitle } ?: fallbackTitle
+        val artist = metadata?.artist?.ifBlank { fallbackAppName } ?: fallbackAppName
+        val album = metadata?.album?.ifBlank { fallbackAppName } ?: fallbackAppName
 
         // Immediate foreground promotion to comply with Android 8+ 5-second deadline
         val initialNotification = buildNotification(
@@ -357,9 +359,11 @@ class MediaPlaybackService : Service() {
         }
         if (!isPlaying) stopProgressTicker()
 
-        val title = metadata?.title?.ifBlank { "Media Playing" } ?: "Media Playing"
-        val artist = metadata?.artist?.ifBlank { "Feather Browser" } ?: "YouTube"
-        val album = metadata?.album?.ifBlank { "Feather Browser" } ?: "Feather Browser"
+        val fallbackPlaying = getString(R.string.media_playing_fallback)
+        val fallbackAppName = getString(R.string.app_name_full)
+        val title = metadata?.title?.ifBlank { fallbackPlaying } ?: fallbackPlaying
+        val artist = metadata?.artist?.ifBlank { fallbackAppName } ?: "YouTube"
+        val album = metadata?.album?.ifBlank { fallbackAppName } ?: fallbackAppName
         val artworkUrl = metadata?.artworkUrl?.trim() ?: ""
         val durationMs = metadata?.durationMs ?: 0L
         val positionMs = MediaSessionManager.currentPositionMs.value.let {
@@ -653,7 +657,7 @@ class MediaPlaybackService : Service() {
         )
 
         val playPauseIcon = if (isPlaying) R.drawable.ic_media_pause else R.drawable.ic_media_play
-        val playPauseTitle = if (isPlaying) "Pause" else "Play"
+        val playPauseTitle = if (isPlaying) getString(R.string.media_action_pause) else getString(R.string.media_action_play)
 
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_media_notification)
@@ -666,9 +670,9 @@ class MediaPlaybackService : Service() {
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setOnlyAlertOnce(true)
             .setOngoing(isPlaying)
-            .addAction(R.drawable.ic_media_prev, "Previous", prevIntent)
+            .addAction(R.drawable.ic_media_prev, getString(R.string.media_action_previous), prevIntent)
             .addAction(playPauseIcon, playPauseTitle, playPauseIntent)
-            .addAction(R.drawable.ic_media_next, "Next", nextIntent)
+            .addAction(R.drawable.ic_media_next, getString(R.string.media_action_next), nextIntent)
             .setStyle(
                 MediaStyle()
                     .setMediaSession(mediaSession?.sessionToken)

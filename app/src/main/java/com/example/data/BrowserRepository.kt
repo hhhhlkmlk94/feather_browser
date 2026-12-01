@@ -4,6 +4,7 @@ import android.app.DownloadManager
 import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
+import com.example.R
 import com.example.data.model.*
 import java.security.SecureRandom
 import kotlinx.coroutines.Dispatchers
@@ -128,7 +129,7 @@ class BrowserRepository(
             database.profileDao().insertProfile(
                 BrowserProfile(
                     id = "default_personal",
-                    displayName = "Personal",
+                    displayName = context?.getString(R.string.default_profile_personal) ?: "Personal",
                     iconName = "person",
                     colorHex = "#3B82F6",
                     fingerprintPreset = "DEFAULT",
@@ -267,7 +268,7 @@ class BrowserRepository(
             id = newTabId,
             profileId = profileId,
             url = "",
-            title = "New Tab",
+            title = context?.getString(R.string.new_tab) ?: "New Tab",
             isPrivate = isPrivate
         )
         database.tabDao().insertTab(singleTab)

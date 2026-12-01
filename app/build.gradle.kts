@@ -21,8 +21,12 @@ val signingValue: (String, String) -> String? = { envName, propertyName ->
     ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
 }
 
+val allAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val onlyAbi: String? = providers.gradleProperty("onlyAbi").orNull?.takeIf { it in allAbis }
+
 val releaseStorePath = signingValue("KEYSTORE_PATH", "storeFile")
 val releaseStorePassword = signingValue("STORE_PASSWORD", "storePassword")
+  ?: signingValue("KEYSTORE_PASSWORD", "storePassword")
 val releaseKeyAlias = signingValue("KEY_ALIAS", "keyAlias")
 val releaseKeyPassword = signingValue("KEY_PASSWORD", "keyPassword")
 val releaseKeystoreFile = releaseStorePath?.let { rootProject.file(it) }
@@ -90,6 +94,25 @@ android {
     versionName = envVersionName
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    if (onlyAbi != null) {
+      ndk {
+        abiFilters += onlyAbi
+      }
+    }
+  }
+
+  splits {
+    abi {
+      isEnable = onlyAbi != null
+      reset()
+      if (onlyAbi != null) {
+        include(onlyAbi)
+      } else {
+        include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+      }
+      isUniversalApk = false
+    }
   }
 
   signingConfigs {
@@ -140,6 +163,10 @@ android {
     unitTests {
       isIncludeAndroidResources = true
     }
+  }
+
+  lint {
+    sarifReport = true
   }
 
   dependenciesInfo {

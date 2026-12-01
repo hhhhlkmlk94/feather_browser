@@ -14,9 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.ActiveTabState
 import com.example.browser.UrlUtils
 import com.example.privacy.ContentBlocker
@@ -89,13 +91,13 @@ fun PrivacyShieldDialog(
 
                 Column {
                     Text(
-                        text = "Privacy Shield",
+                        text = stringResource(R.string.privacy_shield),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = if (isShieldActiveOnCurrentSite) "Protections active" else "Protections paused",
+                        text = if (isShieldActiveOnCurrentSite) stringResource(R.string.protections_active) else stringResource(R.string.protections_paused),
                         fontSize = 13.sp,
                         color = if (isShieldActiveOnCurrentSite) Color(0xFF10B981) else MaterialTheme.colorScheme.error
                     )
@@ -128,13 +130,13 @@ fun PrivacyShieldDialog(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Block Trackers & Ads on this site",
+                                    text = stringResource(R.string.block_trackers_on_site),
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = if (isSiteWhitelisted) "Disabled for compatibility" else "$tabBlockedCount requests blocked on this page",
+                                    text = if (isSiteWhitelisted) stringResource(R.string.disabled_for_compatibility) else stringResource(R.string.requests_blocked_on_page, tabBlockedCount),
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -169,7 +171,7 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Blocked on Page",
+                            text = stringResource(R.string.blocked_on_page),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -189,7 +191,7 @@ fun PrivacyShieldDialog(
                             color = Color(0xFF10B981)
                         )
                         Text(
-                            text = "Total Blocked (All-time)",
+                            text = stringResource(R.string.total_blocked_all_time),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -217,7 +219,7 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Trackers",
+                            text = stringResource(R.string.stat_trackers),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -237,7 +239,7 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Ads & Promos",
+                            text = stringResource(R.string.stat_ads_promos),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -257,7 +259,7 @@ fun PrivacyShieldDialog(
                             color = Color(0xFF0284C7)
                         )
                         Text(
-                            text = "Data Saved",
+                            text = stringResource(R.string.stat_data_saved),
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -281,13 +283,13 @@ fun PrivacyShieldDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Global Ad & Tracker Blocker",
+                            text = stringResource(R.string.global_blocker_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Intercepts ad networks, analytics beacons and trackers locally",
+                            text = stringResource(R.string.global_blocker_desc),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -316,16 +318,16 @@ fun PrivacyShieldDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "URL Tracking Sanitizer",
+                                text = stringResource(R.string.url_sanitizer_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
                                 text = if (strippedSessionCount > 0) {
-                                    "Stripped $strippedSessionCount tracking parameter${if (strippedSessionCount == 1) "" else "s"} this session"
+                                    stringResource(R.string.url_sanitizer_stripped_count, strippedSessionCount)
                                 } else {
-                                    "Strips utm_*, fbclid, gclid, and click trackers before loading"
+                                    stringResource(R.string.url_sanitizer_desc)
                                 },
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -355,13 +357,13 @@ fun PrivacyShieldDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Cookie Banner Auto-Decliner",
+                                text = stringResource(R.string.cookie_decliner_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Auto-rejects GDPR/cookie consent popups and restores page scrolling",
+                                text = stringResource(R.string.cookie_decliner_desc),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -394,7 +396,7 @@ fun PrivacyShieldDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Reset All-Time Stats",
+                        text = stringResource(R.string.reset_all_time_stats),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

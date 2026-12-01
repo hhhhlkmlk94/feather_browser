@@ -30,6 +30,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -116,7 +117,7 @@ fun NewTabPage(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_feather_logo),
-                contentDescription = "Feather Logo",
+                contentDescription = stringResource(R.string.feather_logo),
                 tint = Color.Unspecified,
                 modifier = Modifier.size(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 58.dp else 52.dp)
             )
@@ -125,14 +126,14 @@ fun NewTabPage(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = if (isPrivateMode) "Feather Private" else "Feather Browser",
+            text = if (isPrivateMode) stringResource(R.string.app_name_private) else stringResource(R.string.app_name_full),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
 
         Text(
-            text = if (isPrivateMode) "Isolated session • Zero history saved" else if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) "Clean • Lightweight • Fast" else "Lightweight • Isolated Profiles • Tracker-Free",
+            text = if (isPrivateMode) stringResource(R.string.tagline_private) else if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) stringResource(R.string.tagline_minimal) else stringResource(R.string.tagline_productivity),
             fontSize = 12.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp)
@@ -161,7 +162,7 @@ fun NewTabPage(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isPrivateMode) "Private Mode" else (currentProfile?.displayName ?: "Personal Profile"),
+                    text = if (isPrivateMode) stringResource(R.string.private_mode) else (currentProfile?.displayName ?: stringResource(R.string.personal_profile)),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = profileColor
@@ -169,7 +170,7 @@ fun NewTabPage(
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
                     imageVector = Icons.Default.SwapHoriz,
-                    contentDescription = "Switch Profile",
+                    contentDescription = stringResource(R.string.switch_profile),
                     tint = profileColor.copy(alpha = 0.7f),
                     modifier = Modifier.size(14.dp)
                 )
@@ -185,7 +186,7 @@ fun NewTabPage(
         ) {
             BentoQuickActionItem(
                 icon = Icons.Default.Shield,
-                label = "Shield",
+                label = stringResource(R.string.shield_short),
                 accentColor = MaterialTheme.colorScheme.primary,
                 onClick = onOpenPrivacyShield,
                 modifier = Modifier.weight(1f)
@@ -193,7 +194,7 @@ fun NewTabPage(
             if (onOpenBookmarks != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.Bookmark,
-                    label = "Bookmarks",
+                    label = stringResource(R.string.bookmarks),
                     accentColor = Color(0xFFF59E0B),
                     onClick = onOpenBookmarks,
                     modifier = Modifier.weight(1f)
@@ -202,7 +203,7 @@ fun NewTabPage(
             if (onOpenHistory != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.History,
-                    label = "History",
+                    label = stringResource(R.string.history),
                     accentColor = Color(0xFF8B5CF6),
                     onClick = onOpenHistory,
                     modifier = Modifier.weight(1f)
@@ -211,7 +212,7 @@ fun NewTabPage(
             if (onOpenDownloads != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.Download,
-                    label = "Downloads",
+                    label = stringResource(R.string.downloads),
                     accentColor = Color(0xFF10B981),
                     onClick = onOpenDownloads,
                     modifier = Modifier.weight(1f)
@@ -241,7 +242,7 @@ fun NewTabPage(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "QUICK SHORTCUTS",
+                text = stringResource(R.string.quick_shortcuts),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
@@ -253,13 +254,13 @@ fun NewTabPage(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Add Shortcut",
+                    contentDescription = stringResource(R.string.add_shortcut),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Add",
+                    text = stringResource(R.string.action_add),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
@@ -364,7 +365,7 @@ fun NewTabPage(
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = Icons.Default.Add,
-                                            contentDescription = "Add",
+                                            contentDescription = stringResource(R.string.action_add),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -372,7 +373,7 @@ fun NewTabPage(
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Add",
+                                    text = stringResource(R.string.action_add),
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -401,7 +402,7 @@ fun NewTabPage(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "SAVED BOOKMARKS",
+                    text = stringResource(R.string.saved_bookmarks),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,
@@ -496,21 +497,21 @@ fun AddEditShortcutDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (isEditing) "Edit Quick Shortcut" else "Add Quick Shortcut")
+            Text(stringResource(if (isEditing) R.string.edit_quick_shortcut else R.string.add_quick_shortcut))
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title / Name") },
+                    label = { Text(stringResource(R.string.shortcut_title_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("URL (e.g. google.com)") },
+                    label = { Text(stringResource(R.string.shortcut_url_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -525,7 +526,7 @@ fun AddEditShortcutDialog(
                 },
                 enabled = url.isNotBlank()
             ) {
-                Text(if (isEditing) "Save" else "Add")
+                Text(stringResource(if (isEditing) R.string.action_save else R.string.action_add))
             }
         },
         dismissButton = {
@@ -535,11 +536,11 @@ fun AddEditShortcutDialog(
                         onClick = onDelete,
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Text("Delete")
+                        Text(stringResource(R.string.action_delete))
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         }

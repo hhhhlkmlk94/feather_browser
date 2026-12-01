@@ -1,5 +1,7 @@
 package com.example.weather
 
+import android.content.Context
+import com.example.R
 import com.example.privacy.ProfileProxyManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -9,7 +11,12 @@ import java.net.URL
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 
-class DefaultIpLocationProvider : IpLocationProvider {
+class DefaultIpLocationProvider(
+    private val context: Context? = null
+) : IpLocationProvider {
+
+    private fun localAreaLabel(): String =
+        context?.getString(R.string.weather_local_area) ?: "Local Area"
 
     private fun openProxiedConnection(url: URL): HttpURLConnection? {
         val proxy = ProfileProxyManager.getActiveJavaNetProxy() ?: return null
@@ -49,7 +56,8 @@ class DefaultIpLocationProvider : IpLocationProvider {
                 val response = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 val json = JSONObject(response)
                 if (json.optString("status") == "success") {
-                    var city = json.optString("city", "").ifBlank { json.optString("district", "Local Area") }
+                    val fallbackArea = localAreaLabel()
+                    var city = json.optString("city", "").ifBlank { json.optString("district", fallbackArea) }
                     val region = json.optString("regionName", "")
                     val country = json.optString("country", "")
                     val lat = json.optDouble("lat", 0.0)
@@ -59,7 +67,7 @@ class DefaultIpLocationProvider : IpLocationProvider {
                     city = refineLocationCity(lat, lon, city)
 
                     return IpLocation(
-                        city = city.ifBlank { "Local Area" },
+                        city = city.ifBlank { fallbackArea },
                         region = region.ifBlank { null },
                         country = country,
                         latitude = lat,
@@ -95,7 +103,8 @@ class DefaultIpLocationProvider : IpLocationProvider {
                 val response = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 val json = JSONObject(response)
                 if (json.optBoolean("success", false)) {
-                    var city = json.optString("city", "Local Area").ifBlank { "Local Area" }
+                    val fallbackArea = localAreaLabel()
+                    var city = json.optString("city", fallbackArea).ifBlank { fallbackArea }
                     val region = json.optString("region", "")
                     val country = json.optString("country", "")
                     val lat = json.optDouble("latitude", 0.0)
@@ -103,7 +112,7 @@ class DefaultIpLocationProvider : IpLocationProvider {
                     if (lat != 0.0 || lon != 0.0) {
                         city = refineLocationCity(lat, lon, city)
                         return IpLocation(
-                            city = city.ifBlank { "Local Area" },
+                            city = city.ifBlank { fallbackArea },
                             region = region.ifBlank { null },
                             country = country,
                             latitude = lat,
@@ -144,12 +153,13 @@ class DefaultIpLocationProvider : IpLocationProvider {
                 val lat = latStr.toDoubleOrNull() ?: 0.0
                 val lon = lonStr.toDoubleOrNull() ?: 0.0
                 if (lat != 0.0 || lon != 0.0) {
-                    var city = json.optString("city", "Local Area").ifBlank { "Local Area" }
+                    val fallbackArea = localAreaLabel()
+                    var city = json.optString("city", fallbackArea).ifBlank { fallbackArea }
                     val region = json.optString("region", "")
                     val country = json.optString("country", "")
                     city = refineLocationCity(lat, lon, city)
                     return IpLocation(
-                        city = city.ifBlank { "Local Area" },
+                        city = city.ifBlank { fallbackArea },
                         region = region.ifBlank { null },
                         country = country,
                         latitude = lat,
@@ -172,7 +182,8 @@ class DefaultIpLocationProvider : IpLocationProvider {
         if (lat == 0.0 && lon == 0.0) return fallbackCity
         var connection: HttpURLConnection? = null
         return try {
-            val url = URL(String.format(Locale.US, "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=%.4f&longitude=%.4f&localityLanguage=en", lat, lon))
+            val lang = if (Locale.getDefault().language.equals("zh", ignoreCase = true)) "zh" else "en"
+            val url = URL(String.format(Locale.US, "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=%.4f&longitude=%.4f&localityLanguage=%s", lat, lon, lang))
             connection = (openProxiedConnection(url) ?: return fallbackCity).apply {
                 connectTimeout = 2500
                 readTimeout = 2500

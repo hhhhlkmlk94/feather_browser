@@ -29,9 +29,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.browser.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,16 +78,22 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
 
-    val webViewInfo = remember {
+    val defaultWebViewName = stringResource(R.string.webview_pkg_default)
+    val defaultWebViewVer = stringResource(R.string.webview_ver_standard)
+    val webViewInfo = remember(defaultWebViewName, defaultWebViewVer) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val pkg = WebView.getCurrentWebViewPackage()
-                "${pkg?.packageName ?: "Android System WebView"} (${pkg?.versionName ?: "Standard"})"
+                context.getString(
+                    R.string.webview_pkg_format,
+                    pkg?.packageName ?: defaultWebViewName,
+                    pkg?.versionName ?: defaultWebViewVer
+                )
             } else {
-                "Android System WebView"
+                defaultWebViewName
             }
         } catch (e: Exception) {
-            "Android System WebView"
+            defaultWebViewName
         }
     }
 
@@ -114,13 +122,13 @@ fun SettingsScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = stringResource(R.string.back_to_browser),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Settings",
+                            text = stringResource(R.string.settings),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -148,17 +156,17 @@ fun SettingsScreen(
             // Section: APPEARANCE & THEME
             item(key = "appearance_section") {
                 GlassySettingsCard(
-                    title = "APPEARANCE & THEME",
+                    title = stringResource(R.string.section_appearance),
                     icon = Icons.Default.Palette
                 ) {
                     Text(
-                        text = "Theme Mode",
+                        text = stringResource(R.string.theme_mode_title),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Choose between Light, Dark, or AMOLED true pitch black",
+                        text = stringResource(R.string.theme_mode_desc),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -184,7 +192,7 @@ fun SettingsScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
-                                                text = if (mode == AppThemeMode.SYSTEM) "System Default" else "Light Theme",
+                                                text = stringResource(mode.displayNameRes),
                                                 fontSize = 12.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                             )
@@ -210,7 +218,7 @@ fun SettingsScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
-                                                text = if (mode == AppThemeMode.DARK) "Dark Theme" else "AMOLED Black",
+                                                text = stringResource(mode.displayNameRes),
                                                 fontSize = 12.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                             )
@@ -234,13 +242,13 @@ fun SettingsScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Material You Dynamic Colors",
+                                    text = stringResource(R.string.material_you_title),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Extracts accent tones from system wallpaper",
+                                    text = stringResource(R.string.material_you_desc),
                                     fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -258,13 +266,13 @@ fun SettingsScreen(
                     )
 
                     Text(
-                        text = "Toolbar Position",
+                        text = stringResource(R.string.toolbar_position_title),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Choose between the compact floating command dock or classic top bar",
+                        text = stringResource(R.string.toolbar_position_desc),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -300,7 +308,7 @@ fun SettingsScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = pos.displayName,
+                                            text = stringResource(pos.displayNameRes),
                                             fontSize = 12.sp,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                         )
@@ -323,20 +331,20 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Default Web Page Text Zoom",
+                                text = stringResource(R.string.default_text_zoom_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Adjusts text scale across websites ($pageTextZoom%)",
+                                text = stringResource(R.string.default_text_zoom_desc, pageTextZoom),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         if (pageTextZoom != 100) {
                             TextButton(onClick = { onPageTextZoomChange(100) }) {
-                                Text("Reset", fontSize = 12.sp)
+                                Text(stringResource(R.string.action_reset), fontSize = 12.sp)
                             }
                         }
                     }
@@ -355,17 +363,17 @@ fun SettingsScreen(
             // Section: NEW TAB PAGE
             item(key = "new_tab_section") {
                 GlassySettingsCard(
-                    title = "NEW TAB PAGE",
+                    title = stringResource(R.string.section_new_tab),
                     icon = Icons.Default.Tab
                 ) {
                     Text(
-                        text = "Layout Style",
+                        text = stringResource(R.string.layout_style_title),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Customize the look and density of the home tab",
+                        text = stringResource(R.string.layout_style_desc),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -379,7 +387,7 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = newTabStyle == style,
                                 onClick = { onNewTabStyleChange(style) },
-                                label = { Text(style.displayName, fontSize = 12.sp) },
+                                label = { Text(stringResource(style.displayNameRes), fontSize = 12.sp) },
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -397,13 +405,13 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Local Weather Widget",
+                                text = stringResource(R.string.weather_widget_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Shows real-time weather on Home screen (Productivity & Zen Minimal mode, zero location permissions needed)",
+                                text = stringResource(R.string.weather_widget_desc),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -426,13 +434,13 @@ fun SettingsScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Temperature Unit",
+                                    text = stringResource(R.string.temp_unit_title),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = if (isWeatherFahrenheit) "Displaying in Fahrenheit (°F)" else "Displaying in Celsius (°C)",
+                                    text = stringResource(if (isWeatherFahrenheit) R.string.temp_unit_fahrenheit else R.string.temp_unit_celsius),
                                     fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -450,11 +458,11 @@ fun SettingsScreen(
             // Section: SEARCH ENGINE
             item(key = "search_section") {
                 GlassySettingsCard(
-                    title = "SEARCH & GENERAL",
+                    title = stringResource(R.string.section_search_general),
                     icon = Icons.Default.Search
                 ) {
                     Text(
-                        text = "Default Search Engine",
+                        text = stringResource(R.string.default_search_engine),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -483,7 +491,7 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = engine.displayName,
+                                    text = stringResource(engine.displayNameRes),
                                     fontSize = 14.sp,
                                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -497,7 +505,7 @@ fun SettingsScreen(
             // Section: MEDIA & BACKGROUND PLAYBACK
             item(key = "media_section") {
                 GlassySettingsCard(
-                    title = "MEDIA & BACKGROUND PLAYBACK",
+                    title = stringResource(R.string.section_media),
                     icon = Icons.Default.PlayCircle
                 ) {
                     Row(
@@ -506,13 +514,13 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Background Play (YouTube & Media)",
+                                text = stringResource(R.string.bg_play_setting_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Keep audio and video playing when switching tabs or minimizing the browser",
+                                text = stringResource(R.string.bg_play_setting_desc),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -528,17 +536,17 @@ fun SettingsScreen(
             // Section: DOWNLOADS & EXTERNAL TOOLS
             item(key = "downloads_section") {
                 GlassySettingsCard(
-                    title = "DOWNLOADS & EXTERNAL TOOLS",
+                    title = stringResource(R.string.section_downloads),
                     icon = Icons.Default.Download
                 ) {
                     Text(
-                        text = "Download Provider",
+                        text = stringResource(R.string.download_provider_title),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Choose whether to download files using the built-in manager or open your installed external download manager (1DM, ADM, IDM, Aria2, etc.)",
+                        text = stringResource(R.string.download_provider_desc),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -568,13 +576,13 @@ fun SettingsScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Column {
                                     Text(
-                                        text = provider.displayName,
+                                        text = stringResource(provider.displayNameRes),
                                         fontSize = 14.sp,
                                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = provider.description,
+                                        text = stringResource(provider.descriptionRes),
                                         fontSize = 11.5.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -588,7 +596,7 @@ fun SettingsScreen(
             // Section: PRIVACY & SECURITY
             item(key = "privacy_section") {
                 GlassySettingsCard(
-                    title = "PRIVACY & SECURITY",
+                    title = stringResource(R.string.section_privacy),
                     icon = Icons.Default.Shield
                 ) {
                     // Ad & Tracker Blocker
@@ -598,13 +606,13 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Ad & Tracker Blocker",
+                                text = stringResource(R.string.ad_blocker_setting_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Native rule engine intercepts ads, tracking beacons & telemetry",
+                                text = stringResource(R.string.ad_blocker_setting_desc),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -627,13 +635,13 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Block 3rd-Party Cookies",
+                                text = stringResource(R.string.block_cookies_setting_title),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Prevents cross-site tracking and profiling",
+                                text = stringResource(R.string.block_cookies_setting_desc),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -656,13 +664,13 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Strip Link Tracking Parameters",
+                            text = stringResource(R.string.strip_params_setting_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Automatically removes utm_*, fbclid, gclid, msclkid, and affiliate tracking tokens from URLs",
+                            text = stringResource(R.string.strip_params_setting_desc),
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -685,13 +693,13 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Global Privacy Control (GPC) & DNT",
+                            text = stringResource(R.string.gpc_dnt_setting_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Sends navigator.globalPrivacyControl and Do Not Track signals asking sites not to sell or share data",
+                            text = stringResource(R.string.gpc_dnt_setting_desc),
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -714,13 +722,13 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Hide Cookie Consent Popups",
+                            text = stringResource(R.string.cookie_popups_setting_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Automatically declines non-essential cookie banners (OneTrust, Cookiebot, Didomi, Quantcast) and hides consent overlays",
+                            text = stringResource(R.string.cookie_popups_setting_desc),
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -738,7 +746,7 @@ fun SettingsScreen(
 
                 // HTTPS Enforcement
                     Text(
-                        text = "HTTPS Enforcement",
+                        text = stringResource(R.string.https_enforcement_title),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface
@@ -749,10 +757,10 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf(
-                            HttpsMode.PREFER_HTTPS to "Prefer HTTPS",
-                            HttpsMode.HTTPS_ONLY to "HTTPS Only",
-                            HttpsMode.NORMAL to "Standard"
-                        ).forEach { (mode, label) ->
+                            HttpsMode.PREFER_HTTPS to R.string.https_mode_prefer,
+                            HttpsMode.HTTPS_ONLY to R.string.https_mode_only,
+                            HttpsMode.NORMAL to R.string.https_mode_standard
+                        ).forEach { (mode, labelRes) ->
                             val isSelected = httpsMode == mode
                             FilterChip(
                                 selected = isSelected,
@@ -764,7 +772,7 @@ fun SettingsScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = label,
+                                            text = stringResource(labelRes),
                                             fontSize = 11.5.sp,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                         )
@@ -796,7 +804,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Clear Browsing Data & Cache", fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.clear_data_cache_btn), fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -804,24 +812,24 @@ fun SettingsScreen(
             // Section: ABOUT & ENGINE
             item(key = "about_section") {
                 GlassySettingsCard(
-                    title = "ABOUT & ENGINE",
+                    title = stringResource(R.string.section_about),
                     icon = Icons.Default.Info
                 ) {
                     Text(
-                        text = "Feather Browser",
+                        text = stringResource(R.string.app_name_full),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Version ${com.example.BuildConfig.VERSION_NAME} • Jetpack Compose M3 • Multi-Profile Identities & Adblock",
+                        text = stringResource(R.string.about_version_summary, com.example.BuildConfig.VERSION_NAME),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Engine Info:",
+                        text = stringResource(R.string.engine_info_label),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -872,20 +880,20 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "About Developer & Source Code",
+                                    text = stringResource(R.string.about_dev_source),
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "aanneion/feather_browser on GitHub",
+                                    text = stringResource(R.string.about_github_repo),
                                     fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = "Open GitHub Repository",
+                                contentDescription = stringResource(R.string.open_github_repo),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -976,11 +984,11 @@ fun ClearBrowsingDataDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Browsing Data", fontWeight = FontWeight.Bold) },
+        title = { Text(stringResource(R.string.clear_data_dialog_title), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Text(
-                    text = "Profile scope:",
+                    text = stringResource(R.string.clear_data_profile_scope),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -999,13 +1007,13 @@ fun ClearBrowsingDataDialog(
                     FilterChip(
                         selected = !currentProfileOnly,
                         onClick = { currentProfileOnly = false },
-                        label = { Text("All Profiles", fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.clear_data_all_profiles), fontSize = 12.sp) },
                         modifier = Modifier.weight(1f)
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Select the data categories you would like to purge:",
+                    text = stringResource(R.string.clear_data_categories_prompt),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1020,7 +1028,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearHistory, onCheckedChange = { clearHistory = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Browsing History", fontSize = 14.sp)
+                    Text(stringResource(R.string.clear_cat_history), fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1042,7 +1050,7 @@ fun ClearBrowsingDataDialog(
                         }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Cookies & Site Storage", fontSize = 14.sp)
+                    Text(stringResource(R.string.clear_cat_cookies), fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1054,7 +1062,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearCache, onCheckedChange = { clearCache = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Cached Images & Files", fontSize = 14.sp)
+                    Text(stringResource(R.string.clear_cat_cache), fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1066,7 +1074,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearDownloads, onCheckedChange = { clearDownloads = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Downloads & Offline Archives", fontSize = 14.sp)
+                    Text(stringResource(R.string.clear_cat_downloads), fontSize = 14.sp)
                 }
             }
         },
@@ -1084,12 +1092,12 @@ fun ClearBrowsingDataDialog(
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("Clear Data")
+                Text(stringResource(R.string.clear_data_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )
