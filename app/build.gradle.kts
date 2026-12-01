@@ -94,12 +94,6 @@ android {
     versionName = envVersionName
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-    if (onlyAbi != null) {
-      ndk {
-        abiFilters += onlyAbi
-      }
-    }
   }
 
   splits {
